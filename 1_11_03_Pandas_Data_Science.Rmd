@@ -14,12 +14,51 @@ jupyter:
 
 # Pandas for Data Science - Data Visualisation & More Statistical Simulation
 
-- page about how to use Pandas 
+- Pandas is built using OOP
 
-- focus on plotting + functions vs OOP theme
+- We have looked at how to write classes, this will show you how something built with OOP looks to the user
 
-- Pandas exercise (make data on board `name`, `age`, `nationality` - is one nationality older than the others? Plot and investigate means - perform statistical simulation)
+```{python}
+import pandas as pd
+```
 
+```{python}
+df = pd.read_csv('data/children-per-woman-vs-human-development-index.csv')
+
+df
+```
+
+```{python}
+type(df)
+```
+
+```{python}
+df['Entity']
+```
+
+```{python}
+type(df['Entity'])
+```
+
+```{python}
+df['Entity'].values
+```
+
+```{python}
+type(df['Entity'].values)
+```
+
+## Pandas Methods
+
+Because Pandas is built from OOP principles, its classes have methods:
+
+```{python}
+df['Population'].mean()
+```
+
+```{python}
+df['Population'].describe()
+```
 
 ----------------------------------------------------------
 

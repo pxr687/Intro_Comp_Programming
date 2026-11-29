@@ -15,30 +15,32 @@ jupyter:
 
 ## Boolean Arrays Extra Task - Building a Dataset for Analysis
 
+Read the [Boolean arrays page](https://pxr687.github.io/Intro_Comp_Programming/1_10_03g_Boolean_Arrays_Boolean_Indexing.html) again before you do this task.
+
 You will now collect some real data and do some simple data analysis.
 
-The data you should collect is from your classmates.
+Here is what you should do first:
 
-- Ask at least 6 of your classmates - more data is better here, but use *at least* 6 student's data:
-    - What is your name? Store these values in an array called `names`
-    - What is your age? Store these values in an array called `ages`
-    - What is your nationality? Store these values in an array called `Nationality`
+- Ask *at least* 6 of your classmates - more data is better here, but use *at least* 6 student's data:
+    - Ask them their name and store this data in an array called `names`
+    - Ask them for their age, and put this data in an array called `ages`
+    - Ask them for their nationality, and put this data in an array called `Nationality`
     
 Then complete these tasks (you can launch this page on Binder and do each task in a separate code cell, by making new cells using the menu at the top of the page):
 
-- Search for a NumPy method or function to calculate the average age of the classmates.
+- Find a NumPy method or function to calculate the average `age` of the people in your dataset.
 
-- Search for a NumPy method or function to find the median age.
+- Find a NumPy method or function to calculate the [`median`](https://en.wikipedia.org/wiki/Median) age.
 
-- Search for a NumPy method or function to find the maximum age.
+- Find a NumPy method or function to show the `maximum` age.
 
-- Search for a NumPy method or function to find the minimum age.
+- Find a NumPy method or function to show the `minimum` age.
 
-- Calculate the range of ages by subtracting the minimum age from the maximum age.
+- Calculate the *range* of the ages by subtracting the minimum age from the maximum age, store this in a variable called `age_range`.
 
-- Use Boolean indexing to show the names of classmates who are 20 years old or older.
+- Use Boolean indexing to show the only names of classmates who are 20 years old or older.
 
-- Use Boolean indexing to show the names of classmates of a particular nationality.
+- Use Boolean indexing to show only the names of classmates of a particular nationality (e.g. only the Thai classmates).
 
 - Write some code to find to two most common nationalities - to do this, there are a few options:
 
@@ -46,9 +48,11 @@ Then complete these tasks (you can launch this page on Binder and do each task i
         
     * or you can check out [`Counter(<numpy.array>).most_common()` from the `collections` library](https://www.geeksforgeeks.org/python/python-most_common-function/). Here you will have to use some fancy indexing, but this way works better for larger datasets.
         
-  Finally, use Boolean indexing to store the `ages` data for each of the two most common nationalities, in two different arrays. Then calculate the average age for each nationality, are they are different?
+Finally, use Boolean indexing to store the `ages` data for each of the two most common nationalities, in two different arrays. Then calculate the average age for each nationality, are they are different?
 
-Prepare your answer like a data report. To do this you can add markdown cells to explain what your code cells are doing. If you want to, you can try to plot a histogram of the the `age` of each `nationality` (you can do this with Boolean indexing).
+Prepare your answer like a data report. To do this you can add markdown cells to explain what your code cells are doing, or you can print messages like `"The median age of the Burmese classmates is X"`. 
+
+Try to plot a histogram of the the `age` of each `nationality` (you can do this with Boolean indexing). You can do this by using `import matplotlib.pyplot as plt` and using the [`plt.hist()` function](https://www.w3schools.com/python/matplotlib_histograms.asp) to plot each array (ask me and Santy if you need help with this).
 
 You can launch the page on Binder or LiveCode **or** if you want to be able to save your code use this link: https://pxr687.github.io/scratchpad/ You can paste the instructions into the notebook on this link.
 *Note*: you have to use the same browser for your work to be saved, and it will be deleted if you delete your browsing data. 

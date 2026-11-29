@@ -496,8 +496,6 @@ Look at the last class definition - **notice that we did not define a `show_mess
 
 ## Exercise - Writing Classes
 
-*Remember*: your [assignments, tests and exams](https://pxr687.github.io/Intro_Comp_Programming/1_02_Class_Grades_Assignments_Exams.html) will also be a bit like this.
-
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb) to launch the exercise.
 
 

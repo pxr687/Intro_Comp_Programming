@@ -272,6 +272,54 @@ ax.set_xticks(df['Month'][::20])
 plt.show()
 ```
 
+## Plotting NumPy arrays (in one or two dimensions)
+
+```{python}
+import numpy as np
+
+oneD_array = np.array([1, 2, 3])
+
+oneD_array
+```
+
+```{python}
+oneD_array.shape
+```
+
+```{python}
+twoD_array = np.array([[0, 1, 0],
+                 [0 , 0, 1]])
+
+twoD_array
+```
+
+```{python}
+twoD_array.shape
+```
+
+```{python}
+plt.imshow(twoD_array);
+```
+
+```{python}
+what_is_this = np.array([[0 , 0, 0, 0],
+                         [0, 1, 1, 0],
+                         [0, 1, 1, 0],
+                         [0, 1, 1, 0],
+                         [0, 1, 1, 0],
+                         [0 , 1, 1, 0],
+                         [0 , 0, 0, 0],
+                         [0 , 1, 1, 0],
+                         [0 , 1, 1, 0],
+                         [0 , 0, 0, 0],])
+
+what_is_this
+```
+
+```{python}
+plt.imshow(what_is_this);
+```
+
 ## Exercise - Plotting Practice
 
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6c_plotting.ipynb) to launch the exercise.
