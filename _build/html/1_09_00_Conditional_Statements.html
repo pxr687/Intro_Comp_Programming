@@ -303,7 +303,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="nav bd-sidenav">
@@ -567,7 +567,7 @@ giving us the string <code class="docutils literal notranslate"><span class="pre
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.str_('TAILS')
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.str_('HEADS')
 </pre></div>
 </div>
 </div>
@@ -583,7 +583,7 @@ giving us the string <code class="docutils literal notranslate"><span class="pre
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 </div>
@@ -596,7 +596,7 @@ giving us the string <code class="docutils literal notranslate"><span class="pre
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>True
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>False
 </pre></div>
 </div>
 </div>
@@ -615,6 +615,11 @@ giving us the string <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>You win ฿20!
+</pre></div>
+</div>
+</div>
 </div>
 <p>Let’s show the conditional statement again, without the comments, so it is cleaner (the code is exactly the same):</p>
 <div class="cell docutils container">
@@ -622,6 +627,11 @@ giving us the string <code class="docutils literal notranslate"><span class="pre
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">coinflip</span> <span class="o">==</span> <span class="s1">'HEADS'</span><span class="p">:</span> 
     
     <span class="nb">print</span><span class="p">(</span><span class="s1">'You win ฿20!'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>You win ฿20!
 </pre></div>
 </div>
 </div>
@@ -650,7 +660,7 @@ directly following <code class="docutils literal notranslate"><span class="pre">
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.str_('TAILS')
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.str_('HEADS')
 </pre></div>
 </div>
 </div>
@@ -664,6 +674,11 @@ directly following <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 </div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>You win ฿20!
+</pre></div>
+</div>
+</div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -671,11 +686,6 @@ directly following <code class="docutils literal notranslate"><span class="pre">
 <span class="k">if</span> <span class="n">coinflip</span> <span class="o">==</span> <span class="s1">'TAILS'</span><span class="p">:</span>
     
     <span class="nb">print</span><span class="p">(</span><span class="s1">'Your friend wins ฿20!'</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Your friend wins ฿20!
 </pre></div>
 </div>
 </div>
@@ -722,7 +732,7 @@ directly following <code class="docutils literal notranslate"><span class="pre">
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-9
 </pre></div>
 </div>
 </div>
@@ -768,7 +778,7 @@ this is an <em>expression</em>, Jupyter shows us the result.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-3
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0
 Not sure yet
 </pre></div>
 </div>
@@ -813,8 +823,8 @@ the <code class="docutils literal notranslate"><span class="pre">else</span></co
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>9
-Positive
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-10
+Not positive
 </pre></div>
 </div>
 </div>
@@ -849,7 +859,7 @@ in the function <code class="docutils literal notranslate"><span class="pre">res
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-3
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-10
 Not positive
 </pre></div>
 </div>
@@ -882,8 +892,8 @@ shorthand for the phrase “else if”.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
-Positive
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-2
+Negative
 </pre></div>
 </div>
 </div>
@@ -980,8 +990,8 @@ want to classify the number into one of the following categories:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Large positive
-20
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Large negative
+-62
 </pre></div>
 </div>
 </div>

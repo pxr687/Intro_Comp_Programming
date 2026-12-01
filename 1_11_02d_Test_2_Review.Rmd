@@ -14,6 +14,8 @@ jupyter:
 
 # Test 2 - Review
 
+This will be a live-coding review of the content from Test 2. Please code along with me.
+
 ```{python}
 # Difference between list and NumPy array
 ```
@@ -68,14 +70,6 @@ jupyter:
 
 ```{python}
 # while loop
-count = 0
-condition = True
-while condition:
-    print("Money!")
-    count = count + 1
-    print(f'Count = {count}')
-    if count > 100:
-        condition = False
 ```
 
 ## Class live coding
@@ -86,6 +80,9 @@ Rule 1: **BE NICE** AS PEOPLE LIVE CODE.
 
 Rule 2: If someone makes a mistake, the class can help them, but try to explain *why* something works/does not work.
 
+```{python}
+# Your code here.
+```
 
 ## Test 2 - Practice Exercises
 

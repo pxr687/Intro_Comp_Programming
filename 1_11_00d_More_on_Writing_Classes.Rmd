@@ -12,17 +12,63 @@ jupyter:
     name: python3
 ---
 
-# More on Writing Your Own Classes
+# More on Writing Your Own Classes - Principles of Object Oriented Programming
 
-@
+This page will look at ["the four pillars of Object Oriented Programming"](https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7).
 
-Inheritance
+These are some important features which make Object Oriented Programming different from Procedural Programming.
 
-Abstraction
+## Inheritance
 
-Encapsulation
+We already saw this on the last page about classes. 
 
-Polymorphism
+```{python}
+class Parent():
+    
+    def meme(self):
+        print('67!!!!!')
+```
+
+```{python}
+instance = Parent()
+
+instance.meme()
+```
+
+```{python}
+import numpy as np
+
+class Child(Parent):
+
+    def random_letter(self):
+        print(np.random.choice(['A', 'B', 'C', 'D']))
+```
+
+```{python}
+child_instance = Child()
+
+child_instance.random_letter()
+```
+
+```{python}
+child_instance.meme()
+```
+
+This lets us follow [The Zen of Python](https://pxr687.github.io/Intro_Comp_Programming/1_10_10_Zen_of_Python.html) and write as little code as possible.
+
+
+## Abstraction
+
+
+## Encapsulation
+
+
+## Polymorphism
+
+
+## References
+
+Please also read the excellent article here: https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7
 
 
 ## Exercise - More Classes

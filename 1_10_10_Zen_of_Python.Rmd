@@ -14,13 +14,65 @@ jupyter:
 
 # The Zen of Python - "Keep It Simple" and "Fail Fast"
 
+There is an interesting ["easter egg"](https://en.wikipedia.org/wiki/Easter_egg_(media)) built in to Python.
+
+If you use the `import` statement: `import this`, it will show you a poem:
+
 ```{python}
 import this
 ```
 
-**Simple is better than complex.**
+This poem contains some other important principles of software development.
 
-**Errors should never pass silently.**
+The two we will focus on are:
+
+## "Simple is better than complex" - The K.I.S.S Principle
+
+This means that the most complex way to do something is not always the best way. A way that is easy to understand for you (the programmer) and anyone you are working with, is better than a complex solution that is harder to understand. This principle of software development is also called ["Keep It Simple, Stupid"](https://lawsofsoftwareengineering.com/laws/kiss-principle/) principle. 
+
+A practical example of this is that writing *less* code is generally better, if it achieves the same solution.
+
+## "Errors should never pass silently" - The Fail Fast Principle
+
+This means that you should deliberately break your code if something happens that you don't want **to stop it breaking later on in a way you don't see coming**. This is called the ["Fail Fast"](https://en.wikipedia.org/wiki/Fail-fast_system) principle. E.g. make your code produce an error, rather than allowing something you don't want and waiting for errors to happen later on.
+
+An example of this, imagine I want to write a functon which uses some string methods:
+
+```{python}
+def clean_email(email):
+   
+    return email.lower().strip()
+
+clean_email("PERSON@mail.com     ")
+```
+
+Because this function is designed to work with string data, I should make sure the input is a string. **I should not rely on Python making the errors for me**.
+
+At the moment, giving the function something which is not a string will automatically produce an error:
+
+```{python tags=c("raises-exception")}
+clean_email(10)
+```
+
+But it is generally better for me to control when this error happens, by writing my own code to produce it. We can do this using the `raise` keyword:
+
+```{python tags=c("raises-exception")}
+def clean_email(email):
+    
+    if type(email) != str:
+        raise TypeError("Error: Input must be a string!")
+   
+    return email.lower().strip()
+
+clean_email(10)
+```
+
+```{python}
+# The function still works when the input is a string.
+clean_email("PERSON@mail.com     ")
+```
+
+Being *explicit* with the error helps to prevent bigger errors later on in a program...
 
 
 ----------------------------------------------------------

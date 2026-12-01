@@ -297,7 +297,7 @@
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="nav bd-sidenav">
@@ -504,35 +504,37 @@
                   
   <section id="boolean-arrays-extra-task-building-a-dataset-for-analysis">
 <h1>Boolean Arrays Extra Task - Building a Dataset for Analysis<a class="headerlink" href="#boolean-arrays-extra-task-building-a-dataset-for-analysis" title="Link to this heading">#</a></h1>
+<p>Read the <a class="reference external" href="https://pxr687.github.io/Intro_Comp_Programming/1_10_03g_Boolean_Arrays_Boolean_Indexing.html">Boolean arrays page</a> again before you do this task.</p>
 <p>You will now collect some real data and do some simple data analysis.</p>
-<p>The data you should collect is from your classmates.</p>
+<p>Here is what you should do first:</p>
 <ul class="simple">
-<li><p>Ask at least 6 of your classmates - more data is better here, but use <em>at least</em> 6 student’s data:</p>
+<li><p>Ask <em>at least</em> 6 of your classmates - more data is better here, but use <em>at least</em> 6 student’s data:</p>
 <ul>
-<li><p>What is your name? Store these values in an array called <code class="docutils literal notranslate"><span class="pre">names</span></code></p></li>
-<li><p>What is your age? Store these values in an array called <code class="docutils literal notranslate"><span class="pre">ages</span></code></p></li>
-<li><p>What is your nationality? Store these values in an array called <code class="docutils literal notranslate"><span class="pre">Nationality</span></code></p></li>
+<li><p>Ask them their name and store this data in an array called <code class="docutils literal notranslate"><span class="pre">names</span></code></p></li>
+<li><p>Ask them for their age, and put this data in an array called <code class="docutils literal notranslate"><span class="pre">ages</span></code></p></li>
+<li><p>Ask them for their nationality, and put this data in an array called <code class="docutils literal notranslate"><span class="pre">Nationality</span></code></p></li>
 </ul>
 </li>
 </ul>
 <p>Then complete these tasks (you can launch this page on Binder and do each task in a separate code cell, by making new cells using the menu at the top of the page):</p>
-<ul>
-<li><p>Search for a NumPy method or function to calculate the average age of the classmates.</p></li>
-<li><p>Search for a NumPy method or function to find the median age.</p></li>
-<li><p>Search for a NumPy method or function to find the maximum age.</p></li>
-<li><p>Search for a NumPy method or function to find the minimum age.</p></li>
-<li><p>Calculate the range of ages by subtracting the minimum age from the maximum age.</p></li>
-<li><p>Use Boolean indexing to show the names of classmates who are 20 years old or older.</p></li>
-<li><p>Use Boolean indexing to show the names of classmates of a particular nationality.</p></li>
-<li><p>Write some code to find to two most common nationalities - to do this, there are a few options:</p>
 <ul class="simple">
+<li><p>Find a NumPy method or function to calculate the average <code class="docutils literal notranslate"><span class="pre">age</span></code> of the people in your dataset.</p></li>
+<li><p>Find a NumPy method or function to calculate the <a class="reference external" href="https://en.wikipedia.org/wiki/Median"><code class="docutils literal notranslate"><span class="pre">median</span></code></a> age.</p></li>
+<li><p>Find a NumPy method or function to show the <code class="docutils literal notranslate"><span class="pre">maximum</span></code> age.</p></li>
+<li><p>Find a NumPy method or function to show the <code class="docutils literal notranslate"><span class="pre">minimum</span></code> age.</p></li>
+<li><p>Calculate the <em>range</em> of the ages by subtracting the minimum age from the maximum age, store this in a variable called <code class="docutils literal notranslate"><span class="pre">age_range</span></code>.</p></li>
+<li><p>Use Boolean indexing to show the only names of classmates who are 20 years old or older.</p></li>
+<li><p>Use Boolean indexing to show only the names of classmates of a particular nationality (e.g. only the Thai classmates).</p></li>
+<li><p>Write some code to find to two most common nationalities - to do this, there are a few options:</p>
+<ul>
 <li><p>you can count the different nationalities using comparison operators and <code class="docutils literal notranslate"><span class="pre">np.sum()</span></code>, this is the simplest way, which will work for this small dataset.</p></li>
 <li><p>or you can check out <a class="reference external" href="https://www.geeksforgeeks.org/python/python-most_common-function/"><code class="docutils literal notranslate"><span class="pre">Counter(&lt;numpy.array&gt;).most_common()</span></code> from the <code class="docutils literal notranslate"><span class="pre">collections</span></code> library</a>. Here you will have to use some fancy indexing, but this way works better for larger datasets.</p></li>
 </ul>
-<p>Finally, use Boolean indexing to store the <code class="docutils literal notranslate"><span class="pre">ages</span></code> data for each of the two most common nationalities, in two different arrays. Then calculate the average age for each nationality, are they are different?</p>
 </li>
 </ul>
-<p>Prepare your answer like a data report. To do this you can add markdown cells to explain what your code cells are doing. If you want to, you can try to plot a histogram of the the <code class="docutils literal notranslate"><span class="pre">age</span></code> of each <code class="docutils literal notranslate"><span class="pre">nationality</span></code> (you can do this with Boolean indexing).</p>
+<p>Finally, use Boolean indexing to store the <code class="docutils literal notranslate"><span class="pre">ages</span></code> data for each of the two most common nationalities, in two different arrays. Then calculate the average age for each nationality, are they are different?</p>
+<p>Prepare your answer like a data report. To do this you can add markdown cells to explain what your code cells are doing, or you can print messages like <code class="docutils literal notranslate"><span class="pre">&quot;The</span> <span class="pre">median</span> <span class="pre">age</span> <span class="pre">of</span> <span class="pre">the</span> <span class="pre">Burmese</span> <span class="pre">classmates</span> <span class="pre">is</span> <span class="pre">X&quot;</span></code>.</p>
+<p>Try to plot a histogram of the the <code class="docutils literal notranslate"><span class="pre">age</span></code> of each <code class="docutils literal notranslate"><span class="pre">nationality</span></code> (you can do this with Boolean indexing). You can do this by using <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">matplotlib.pyplot</span> <span class="pre">as</span> <span class="pre">plt</span></code> and using the <a class="reference external" href="https://www.w3schools.com/python/matplotlib_histograms.asp"><code class="docutils literal notranslate"><span class="pre">plt.hist()</span></code> function</a> to plot each array (ask me and Santy if you need help with this).</p>
 <p>You can launch the page on Binder or LiveCode <strong>or</strong> if you want to be able to save your code use this link: <a class="reference external" href="https://pxr687.github.io/scratchpad/">https://pxr687.github.io/scratchpad/</a> You can paste the instructions into the notebook on this link.
 <em>Note</em>: you have to use the same browser for your work to be saved, and it will be deleted if you delete your browsing data.</p>
 <div class="cell tag_raises-exception docutils container">

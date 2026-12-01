@@ -14,9 +14,13 @@ jupyter:
 
 # More on Writing Your Own Functions
 
-- positional vs named arguments
+On this page we will look in more depth at different ways of writing your own functions. 
 
-- docstrings
+Remember, writing functions is the core of *procedural programming*. It is easiest to think of a function just as code that we can use lots of times, without needing to write all of the code again.
+
+## Function docstrings
+
+Here is is a function to change a filename into capital letters.
 
 ```{python}
 def make_capital(filename):
@@ -25,28 +29,92 @@ def make_capital(filename):
 ```
 
 ```{python}
+# Test out the function.
 make_capital('camera.jpg')
 ```
 
-```{python}
-make_capital('camera.jpg', 'dog.jpg')
-```
+If I put a string literal as the first line in the body of the function (the indented part), this is the *docstring*. It gives information to the user about what the function does:
 
 ```{python}
-def make_capital_with_named_arguments(filename = "file.jpg"):
-    
+def make_capital(filename):
+    "Make a filename all capital letters."
     filename = filename.upper()
-    
     return filename
 ```
 
-```{python}
-make_capital(filename = 'camera.jpg')
-```
+The function still works the same:
 
 ```{python}
+# Test out the function.
 make_capital('camera.jpg')
 ```
+
+...but now when we press `Shift + Tab` it will show us the information:
+
+![](https://raw.githubusercontent.com/pxr687/Intro_Comp_Programming/refs/heads/main/images/docstring.png)
+
+```{python}
+# Try out viewing the docstring.
+make_capital("image.png")
+```
+
+## Positional Arguments
+
+
+Look at the first line of the function definition (the *function header*):
+
+```
+def make_capital(filename):
+```
+
+The input/argument `filename` is the only input the function can use. If we give it more than one argument, it will make errors:
+
+```{python tags=c("raises-exception")}
+make_capital('camera.jpg', 'dog.jpg')
+```
+
+Read the text of the error message carefully:
+
+```
+make_capital() takes 1 positional argument but 2 were given
+```
+
+This means that we have given the argument to the function *positionally*.
+
+Let's re-write it with two arguments to show what this means. We will add a `random_message` argument:
+
+```{python}
+def make_capital(filename, random_message):
+    "Make a filename all capital letters."
+    filename = filename.upper()
+    print("This is a random message:", random_message)
+    return filename
+```
+
+The *first* input to the function will be used by the function body as `filename`.
+
+The *second* input will be used as the random message:
+
+```{python}
+make_capital("picture.jpg", "hello!")
+```
+
+**Important**: it is not the content of the input that matters here, it is the *position*.
+
+E.g. if we *reverse* the inputs:
+
+```{python}
+make_capital("hello!", "picture.jpg")
+```
+
+When we write functions, using *positional arguments* means the *position* or *order* of the inputs is what gives them their meaning.
+
+
+## Named Arguments
+
+Another option is to use *named arguments*. This means that, instead of position, the meaning of an argument is given by a name.
+
+Here is a simple function to do subtraction, using only *positional* arguments:
 
 ```{python}
 def subtract_a_from_b(a, b):
@@ -54,15 +122,7 @@ def subtract_a_from_b(a, b):
     return b - a
 ```
 
-```{python}
-subtract_a_from_b(10, 8)
-```
-
-```{python}
-def subtract_a_from_b_named_arguments(a = 1, b = 1):
-    
-    return b - a
-```
+As we saw above, the order of the arguments is what gives them their meaning here:
 
 ```{python}
 subtract_a_from_b(10, 8)
@@ -71,6 +131,18 @@ subtract_a_from_b(10, 8)
 ```{python}
 subtract_a_from_b(8, 10)
 ```
+
+Here is the function re-written to use *named arguments*:
+
+```{python}
+def subtract_a_from_b_named_arguments(a = 1, b = 1):
+    
+    return b - a
+```
+
+Now, we can control what happens using the names of the arguments.
+
+So, now position does not matter, only the names matter:
 
 ```{python}
 subtract_a_from_b(a=10, b=8)
