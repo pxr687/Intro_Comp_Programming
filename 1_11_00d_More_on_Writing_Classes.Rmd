@@ -18,9 +18,22 @@ This page will look at ["the four pillars of Object Oriented Programming"](https
 
 These are some important features which make Object Oriented Programming different from Procedural Programming.
 
+| Procedural Programming | Object-Oriented Programming |
+| --- | --- |
+| Code organized around *functions* | Code organized around *classes* and *objects* |
+| Focus on step-by-step procedures | Focus on objects, their attributes, data and interaction |
+| Functions work *on* data | *Data and methods* are part of a class |
+| Code is reused by functions, sometimes used inside other functions | Code is reused by *inheritance* |
+
 ## Inheritance
 
+> "Inheritance enables the creation of hierarchical relationships between classes, allowing a subclass to inherit attributes and methods from a parent class. This promotes code reuse and reduces duplication." (Quoted from [Real Python](https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python)).
+
 We already saw this on the last page about classes. 
+
+Essentially we can make classes that are like the *children* of other classes. These child classes get the methods and attributes from their parent class.
+
+Let's make a parent class, with one method attached to it (this method will be called `meme`):
 
 ```{python}
 class Parent():
@@ -29,11 +42,21 @@ class Parent():
         print('67!!!!!')
 ```
 
+We don't need to use the name `Parent()` here, I've just chosen to show that it is a parent class, we could use any name we want.
+
+Remember that a class is a *general category of object*. When we make a *specific* object, we say this is an *instance* of the class:
+
 ```{python}
 instance = Parent()
+```
 
+Obviously, we can use the method with the instance of this class:
+
+```{python}
 instance.meme()
 ```
+
+The cell below makes a *child* class from this parent class. We do this in the first line of the class definition, by putting the Parent class in between the brackets. We will also definite a method for this child class (this method will just print a random letter from A to D):
 
 ```{python}
 import numpy as np
@@ -44,11 +67,17 @@ class Child(Parent):
         print(np.random.choice(['A', 'B', 'C', 'D']))
 ```
 
+Notice that there is only one method defined within this child class.
+
+Here is an instance of the child class, and it's method:
+
 ```{python}
 child_instance = Child()
 
 child_instance.random_letter()
 ```
+
+However, because this is a child class, it gets the methods from it's parent class. As a result we can use the `meme` method from the parent class, but used from the child class:
 
 ```{python}
 child_instance.meme()
@@ -57,18 +86,199 @@ child_instance.meme()
 This lets us follow [The Zen of Python](https://pxr687.github.io/Intro_Comp_Programming/1_10_10_Zen_of_Python.html) and write as little code as possible.
 
 
+## Polymorphism
+
+> "Polymorphism allows you to treat objects of different types as instances of the same base type, as long as they implement a common interface or behavior." Quoted from [Real Python](https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python)).
+
+This is simpler than it sounds. Essentially, we can use the same *method name* to do different things with different classes.
+
+For instance, here is a class with a method called `.show_output()` for making a random number:
+
+```{python}
+class Random_number():
+    
+    def show_output(self):
+        print(np.random.randint(1, 11))
+```
+
+```{python}
+Random_number().show_output()
+```
+
+Here is a class with a method also called `.show_output()`, for making a random letter:
+
+```{python}
+class Random_letter():
+    
+    def show_output(self):
+        print(np.random.choice(['A', 'B', 'C', 'D']))
+```
+
+```{python}
+Random_letter().show_output()
+```
+
+*Polymorphism* just refers to the idea that we can use *the same method name to do different things* when we use it with different classes. E.g. below we use `.show_output()` method to do two different things, depending on which class it is used with:
+
+```{python}
+for obj in [Random_number, Random_letter]:
+    obj().show_output()
+```
+
 ## Abstraction
+
+This one sounds more complex than it is!:
+
+> "Abstraction focuses on hiding implementation details and exposing only the essential functionality of an object. By enforcing a consistent interface, abstraction simplifies interactions with objects, allowing developers to focus on what an object does rather than how it achieves its functionality." Quoted from [Real Python](https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python)).
+
+Basically, all this means is that we *force* child classes to have a specific method defined. This helps our code stay organized.
+
+To use abstraction we must import the `abc` package - `abc` means "abstract bass class". We also import the `ABC` class. The comments explain what is happening:
+
+```{python}
+from abc import ABC, abstractmethod
+
+# Make an abstract class.
+class Random_Parent(ABC):
+    
+    # This is the method that we will FORCE child classes to have.
+    @abstractmethod  # <----- This is called a "decorator". We imported it from the `abc` package above.
+    def show_output(self):
+        pass             # <--------- We use the `pass` keyword so that the method doesn't do anything in the parent class.
+
+    
+# Make some child classes.
+class Random_number(Random_Parent): # <-------"Random_Parent" in the brackets here is what makes this a child class of the 
+                                    # general abstract class.
+    def show_output(self):
+        print(np.random.randint(1, 11))
+
+
+class Random_letter(Random_Parent): # <-------"Random_Parent" in the brackets here is what makes this a child class of the 
+                                    # general abstract class.
+    def show_output(self):
+        print(np.random.choice(['A', 'B', 'C', 'D']))
+```
+
+When we test out the child classes, they work as expected:
+
+```{python}
+Random_number().show_output()
+Random_letter().show_output()
+```
+
+So what does the abstract class do? We can't use the method from the parent class itself, so what is the point of the abstract class?!:
+
+```{python tags=c("raises-exception")}
+Random_Parent().show_output()
+```
+
+Well, it's main purpose is to FORCE *new* child classes that we make to have the method that we put under the `@abstractmethod` decorator.
+
+Let's see what happens if we make a new child class *without* a `show_output()` method:
+
+```{python}
+class Random_message(Random_Parent):
+
+    def another_method():
+        print('WOAH!')
+```
+
+Now we get the same error for this child class:
+
+```{python tags=c("raises-exception")}
+Random_message().another_method()
+```
+
+This means we *have* to define the method, for *every* child class:
+
+```{python}
+class Random_message(Random_Parent):
+    
+    def show_output(self):
+        print('NOW IT WORKS!')
+
+    def another_method(self):
+        print('WOAH!')
+```
+
+```{python}
+Random_message().another_method()
+```
+
+The purpose of this is that it forces us to organize code with essential elements. Abstraction creates rules for what methods must exist in child classes. Child classes define how those methods work, and they can work in different ways for different child classes, as we saw with the Polymorphism principle.
 
 
 ## Encapsulation
 
+> "Encapsulation allows you to bundle data (attributes) and behaviors (methods) within a class to create a cohesive unit. By defining methods to control access to attributes and its modification, encapsulation helps maintain data integrity and promotes modular, secure code." Quoted from [Real Python](https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python)).
 
-## Polymorphism
+Sounds fancy right? All this means is that we have different options for making class data publci (visible to a user) or hidden (not visible to a user).
+
+Here we make a class with a public `name` attribute:
+
+```{python}
+class person_with_public_name():
+    name = 'Pete'
+    
+    
+person_with_public_name().name
+```
+
+Here we make a class with a *hidden* `name` attribute. We do this by putting two underscores (`__`) in front of it.
+
+Notice that the `__name` attribute exists inside the class, but we cannot access it:
+
+```{python tags=c("raises-exception")}
+class person_with_hidden_name():
+    __name = 'Pete'
+    
+person_with_hidden_name().__name
+```
+
+We can, however, write a special method that *will* let us view the hidden attribute (the comments explain how this works):
+
+```{python}
+class person_with_hidden_name_WITH_PASSWORD():
+    
+    # Make the hidden attribute.
+    __name = 'Pete'
+    
+    # Make a method where we can access the hidden attribute, with a password.
+    def enter_password(self, password):
+        
+        if password == "OKOKOK111":
+            print(self.__name)
+        else:
+            print('Wrong password!')
+```
+
+If we try to view the attribute *without* using the method, we still get an error:
+
+```{python tags=c("raises-exception")}
+person_with_hidden_name_WITH_PASSWORD.__name
+```
+
+But we can access it via the method:
+
+```{python}
+person_with_hidden_name_WITH_PASSWORD().enter_password("OKOKOK111")
+```
+
+...unless we get the password wrong, of course:
+
+```{python}
+person_with_hidden_name_WITH_PASSWORD().enter_password("OKOKOK11")
+```
+
+The main benefit of this is that it lets us **protect class data from unwanted or accidental change**.
 
 
 ## References
 
-Please also read the excellent article here: https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7
+Please read the excellent article here: https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7
+
+And also the excellent Real Python guide: https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python
 
 
 ## Exercise - More Classes

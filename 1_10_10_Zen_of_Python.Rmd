@@ -36,7 +36,7 @@ A practical example of this is that writing *less* code is generally better, if 
 
 This means that you should deliberately break your code if something happens that you don't want **to stop it breaking later on in a way you don't see coming**. This is called the ["Fail Fast"](https://en.wikipedia.org/wiki/Fail-fast_system) principle. E.g. make your code produce an error, rather than allowing something you don't want and waiting for errors to happen later on.
 
-An example of this, imagine I want to write a functon which uses some string methods:
+An example of this, imagine I want to write a function which uses some string methods:
 
 ```{python}
 def clean_email(email):

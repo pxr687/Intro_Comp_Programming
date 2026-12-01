@@ -15,7 +15,7 @@ jupyter:
 
 # `break` and `continue` - extra ways to control your `for` loop
 
-As we've seen with `while` loops, we sometimes want our loop to stop running becuase of a conditional statement.
+As we've seen with `while` loops, we sometimes want our loop to stop running because of a conditional statement.
 
 But what if we want to stop a loop when a different condition is met?
 

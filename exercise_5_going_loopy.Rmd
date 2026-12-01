@@ -136,7 +136,7 @@ His code is full of errors at the moment... can you fix it for him? Here is what
 
 - Create a variable called `visitors` and make it equal 120.
 - Use a `while` loop that repeats as long as `visitors` is less than 300.
-- Inside the loop, simulate a random number of vistors coming to the website (between 10 and 77 visitors each time the loop runs)
+- Inside the loop, simulate a random number of visitors coming to the website (between 10 and 77 visitors each time the loop runs)
 - Print the current number of visitors.
 - Once `visitors` reaches 300 or more, the loop should stop.
 

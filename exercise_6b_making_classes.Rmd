@@ -75,7 +75,7 @@ jupyprint("*That is correct, well done!*")
 
 Fix the class definition in the cell below.
 
-It should make a class called `Car` which should have two attribues: `brand` and `color`.
+It should make a class called `Car` which should have two attributes: `brand` and `color`.
 
 When you fix the definition, the code below makes an instance of the class called `my_car`. It gives `my_car`'s `brand` the value `toyota` and `color` the value `red`.
 

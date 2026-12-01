@@ -214,7 +214,7 @@ class Customer:
         print(f"Name = {self.name}")
 ```
 
-We definied the `show_data()` function in the indented body of the class, so now it is a method of the `Customer` class.
+We defined the `show_data()` function in the indented body of the class, so now it is a method of the `Customer` class.
 
 Lets see how this works with the new customer, called Pauline:
 
@@ -227,6 +227,24 @@ We can then use the `object.method_name()` syntax to use our `show_data()` metho
 
 ```{python}
 extra_new_customer.show_data()
+```
+
+We get an error if we try to use methods from the *general class* without creating an *instance* first:
+
+```{python tags=c("raises-exception")}
+Customer.show_data()
+```
+
+Both these ways do work, because they create an *instance* of the class before using the method:
+
+```{python}
+customer_instance = Customer()
+
+customer_instance.show_data()
+```
+
+```{python}
+Customer().show_data()
 ```
 
 ## The importance of `self`

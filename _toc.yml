@@ -99,13 +99,11 @@ parts:
   #   chapters:
   #   - file: 1_11_02d_Test_2_Review # EXERCISE NY + THEN BOOLEAN INDEXING TASK
 
-  # - caption: Pandas Data Science Library
+  # - caption: Pandas Data Science Library + Matplotlib Data Visualisation
   #   chapters:
   #   - file: 1_11_03_Pandas_Data_Science # EXERCISE NY
-
-  # - caption: Data Visualisation with`matplotlib`
-  #   chapters:
-  #   - file: 1_12_00_Data_Visualization # EXERCISE (add in `plt.imshow()`)
+  #   - file: 1_12_00_Data_Visualization # EXERCISE (add in `plt.imshow()`)\\
+  #   - file: 1_12_01_Data_Analysis_with_Pandas
 
 
   - caption: Scratchpad

@@ -174,7 +174,7 @@ However, if the input is a string, it should print a message saying `"FEED ME A 
 # RUN THIS CELL TO MARK YOUR ANSWER.
 assert one_hundred_and_done(100) == 100, "Hmmm something has gone wrong there..."
 assert one_hundred_and_done(0) == 100, "Hmmm something has gone wrong there..."
-asssert one_hundred_and_done("hello") == "FEED ME A NUMBER", "Hmmm something has gone wrong there..."
+assert one_hundred_and_done("hello") == "FEED ME A NUMBER", "Hmmm something has gone wrong there..."
 
 jupyprint('*Well done! That is correct!*')
 ```
