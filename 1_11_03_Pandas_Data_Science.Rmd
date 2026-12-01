@@ -12,15 +12,19 @@ jupyter:
     name: python3
 ---
 
-# Pandas for Data Science - Data Visualisation & More Statistical Simulation
+# Pandas for Data Science 
 
-- Pandas is built using OOP
+This page will introduce Pandas, which is a foundational data science library. It is used to store/show data, among many other things.
 
-- We have looked at how to write classes, this will show you how something built with OOP looks to the user
+Pandas is built using Object Oriented Programming, but it also has elements of Procedural Programming. We have looked at how to write classes and functions, this will show you how something built with OOP looks to the user, for a complex library with lots of methods.
+
+To import Pandas, we use this `import` statement:
 
 ```{python}
 import pandas as pd
 ```
+
+To read in a specific file, we use one of the Pandas `read` functions. Our file is a `csv` file, so we will use the `pd.read_csv()` function. We use a string of a filename/filepath to load the file:
 
 ```{python}
 df = pd.read_csv('data/children-per-woman-vs-human-development-index.csv')
@@ -28,17 +32,31 @@ df = pd.read_csv('data/children-per-woman-vs-human-development-index.csv')
 df
 ```
 
+Reading in this data has created an *instance* of the Pandas DataFrame class:
+
 ```{python}
 type(df)
 ```
+
+This dataset shows this information:
+
+> "The total fertility rate, in [each year]. The Human Development Index (HDI) is a summary
+measure of average achievement in key dimensions of human development: a long and healthy life,
+being knowledgeable, and a decent standard of living." From [Our World in Data](https://ourworldindata.org/grapher/children-per-woman-vs-human-development-index?v=1&csvType=full&useColumnShortNames=false)
+
+We can get data out of the dataframe using the name of each column, e.g. to get the `Entity` data (which has the name of different countries):
 
 ```{python}
 df['Entity']
 ```
 
+The DataFrame class is built from smaller classes. The Pandas Series is the class which each column is built from:
+
 ```{python}
 type(df['Entity'])
 ```
+
+Pandas Series are actually built from NumPy arrays, but are bundled together with other attributes:
 
 ```{python}
 df['Entity'].values
@@ -50,15 +68,20 @@ type(df['Entity'].values)
 
 ## Pandas Methods
 
-Because Pandas is built from OOP principles, its classes have methods:
+Because Pandas is built from OOP principles, its classes have methods. For instance, we can calculate a mean using the `.mean()` method:
 
 ```{python}
 df['Population'].mean()
 ```
 
+We can get a numerical summary of different statistics using `.describe()`:
+
 ```{python}
 df['Population'].describe()
 ```
+
+We will look more at Data Frames after going through some ways to visualise data, on the next page...
+
 
 ----------------------------------------------------------
 

@@ -84,6 +84,66 @@ Rule 2: If someone makes a mistake, the class can help them, but try to explain 
 # Your code here.
 ```
 
+```{python}
+# Make a list 
+```
+
+```{python}
+# Make a numpy array
+```
+
+```{python}
+# `for` loop (loop variable is a number from a list)
+```
+
+```{python}
+# `for` loop (loop variable is a string from a list)
+```
+
+```{python}
+# `for` loop (loop variable is a number from `np.arange()`)
+```
+
+```{python}
+# `for` loop (loop variable is a string in a NumPy array)
+```
+
+```{python}
+# defining functions (function is code we can use lots of times)
+```
+
+```{python}
+# simple functions which use numbers as input
+```
+
+```{python}
+# simple functions which use strings as input
+```
+
+```{python}
+# function which takes an array as input
+```
+
+```{python}
+# function which takes an array as input (uses function or method)
+```
+
+```{python}
+# function which takes an array as input (has a loop inside it)
+```
+
+```{python}
+# function with conditional logic inside it
+```
+
+```{python}
+# function with a for loop and conditional logic inside it
+```
+
+```{python}
+# while loop
+```
+
 ## Test 2 - Practice Exercises
 
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb) to launch the exercise.

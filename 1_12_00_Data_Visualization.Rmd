@@ -272,7 +272,11 @@ ax.set_xticks(df['Month'][::20])
 plt.show()
 ```
 
-## Plotting NumPy arrays (in one or two dimensions)
+## Plotting NumPy arrays (in one or two or more dimensions)
+
+We can also use Matplotlib to visualise NumPy arrays.
+
+The NumPy arrays we have used so far have been one dimensional:
 
 ```{python}
 import numpy as np
@@ -282,24 +286,40 @@ oneD_array = np.array([1, 2, 3])
 oneD_array
 ```
 
+We know they are one dimensional because only one number appears in their `shape` attribute:
+
 ```{python}
 oneD_array.shape
 ```
 
+We can make a two dimensional array by using extra square brackets.
+
+Basically, we put several lists inside square brackets:
+
 ```{python}
-twoD_array = np.array([[0, 1, 0],
-                 [0 , 0, 1]])
+twoD_array = np.array([
+                      [0, 1, 0],
+                      [0 , 0, 1]
+                                ])
 
 twoD_array
 ```
+
+We now see *two* numbers in the `shape` attribute, so this is a two dimensional array:
 
 ```{python}
 twoD_array.shape
 ```
 
+We read the shape (2, 3) as "two rows and three columns".
+
+We can visualise this with `plt.imshow()`:
+
 ```{python}
 plt.imshow(twoD_array);
 ```
+
+We can make more complex arrays, to make more complex visualisations:
 
 ```{python}
 what_is_this = np.array([[0 , 0, 0, 0],
@@ -319,6 +339,63 @@ what_is_this
 ```{python}
 plt.imshow(what_is_this);
 ```
+
+In fact, most image files (like `.png` or `.jpg` files) can be converted to NumPy arrays. Here is an image from earlier in the textbook, loaded as a NumPy array:
+
+```{python}
+import matplotlib.image as mpimg
+
+image_array = mpimg.imread("images/be_like_him.png")
+plt.imshow(image_array);
+```
+
+This array is in colour, this means it is a three dimensional array:
+
+```{python}
+image_array.shape
+```
+
+This array has 559 rows, 326 columns and 4 "planes". Think of the rows and columns like an excel , printed on paper. The "planes" are like standing 4 excel spreadsheets, printed on paper, in front of each other.
+
+Here is the first "plane":
+
+```{python}
+image_array[:, :, 0]
+```
+
+Look what happens if we loop through each plane and show it:
+
+```{python}
+for i in np.arange(4):
+    plt.figure()
+    plt.imshow(image_array[:, :, i], cmap="gray")
+    plt.show();
+```
+
+These planes are:
+
+- Red
+- Green
+- Blue
+- Alpha
+
+Each plane controls the amount of a specifc colour, in the image. The last plane (Alpha) controls transparency.
+
+To see how this works, the following code loops through the planes and "turns" of the first two, by setting all array elements to 0 in that plane. The last plot shown is of the final image, after the first two planes are set to 0:
+
+```{python}
+image_array_for_demo = image_array.copy()
+for i in np.arange(4):
+    if i < 2:
+        image_array_for_demo [:, :, i] = 0
+    plt.figure()
+    plt.imshow(image_array_for_demo [:, :, i], cmap="gray")
+    plt.show()
+plt.imshow(image_array_for_demo);
+```
+
+It is blue because we have "turned off" the Red and Green planes!
+
 
 ## Exercise - Plotting Practice
 
