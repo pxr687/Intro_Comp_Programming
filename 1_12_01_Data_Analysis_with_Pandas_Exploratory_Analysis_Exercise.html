@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The Zen of Python - “Keep It Simple” and “Fail Fast” &#8212; Introduction to Computer Programming</title>
+    <title>Data Analysis with Pandas - Exercise &#8212; Introduction to Computer Programming</title>
   
   
   
@@ -60,12 +60,14 @@
     <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
     <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
     <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
-    <script>DOCUMENTATION_OPTIONS.pagename = '1_10_10_Zen_of_Python';</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <link rel="canonical" href="https://github.com/pxr687/Intro_Comp_Programming/1_10_10_Zen_of_Python.html" />
+    <link rel="canonical" href="https://github.com/pxr687/Intro_Comp_Programming/1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html" />
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Scratchpad" href="scratchpad.html" />
+    <link rel="prev" title="Data Analysis (Permutation Testing) - Mixed martial arts and head trauma" href="1_12_01_Data_Analysis_with_Pandas.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -162,8 +164,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -298,10 +298,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -365,7 +384,7 @@
       
       
       
-      <li><a href="https:///mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/1_10_10_Zen_of_Python.ipynb" target="_blank"
+      <li><a href="https:///mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Binder"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -414,7 +433,7 @@
       
       
       
-      <li><a href="_sources/1_10_10_Zen_of_Python.ipynb" target="_blank"
+      <li><a href="_sources/1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.ipynb" target="_blank"
    class="btn btn-sm btn-download-source-button dropdown-item"
    title="Download source file"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -488,7 +507,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>The Zen of Python - “Keep It Simple” and “Fail Fast”</h1>
+    <h1>Data Analysis with Pandas - Exercise</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -502,44 +521,48 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="the-zen-of-python-keep-it-simple-and-fail-fast">
-<h1>The Zen of Python - “Keep It Simple” and “Fail Fast”<a class="headerlink" href="#the-zen-of-python-keep-it-simple-and-fail-fast" title="Link to this heading">#</a></h1>
+  <section id="data-analysis-with-pandas-exercise">
+<h1>Data Analysis with Pandas - Exercise<a class="headerlink" href="#data-analysis-with-pandas-exercise" title="Link to this heading">#</a></h1>
+<p>Here is your task - this is <em>exploratory</em> data analysis.</p>
+<p>Load this dataset, using Pandas: <a class="reference external" href="https://raw.githubusercontent.com/odsti/cfd-textbook/refs/heads/main/data/galton_combined.csv">https://raw.githubusercontent.com/odsti/cfd-textbook/refs/heads/main/data/galton_combined.csv</a></p>
+<p>It has these variables (information from <a class="reference external" href="https://github.com/odsti/datasets/blob/regalton/galtons_heights/README.md">here</a>):</p>
+<p>“
+The <code class="docutils literal notranslate"><span class="pre">galton_combined.csv</span></code> data frame has 934 rows, with one row per child.
+The children belong to 205 unique families.  All heights are in inches.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">family</span></code>: family identifier, a string giving identifiers in Galton’s
+notebook.  These are string representations of numbers from <code class="docutils literal notranslate"><span class="pre">001</span></code> through
+<code class="docutils literal notranslate"><span class="pre">204</span></code>. One family has identifier <code class="docutils literal notranslate"><span class="pre">136A</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">father</span></code>: father’s height in inches.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mother</span></code>: mother’s height in inches.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">midparentHeight</span></code>: Adjusted average of parents’ heights, calculated from
+formula <code class="docutils literal notranslate"><span class="pre">father</span> <span class="pre">+</span> <span class="pre">1.08</span> <span class="pre">*</span> <span class="pre">mother)</span> <span class="pre">/</span> <span class="pre">2</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">children</span></code>: number of children in this family.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">childNum</span></code>: identifying number of child within this family.  Boys listed
+before girls, boys then girls listed in decreasing height order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gender</span></code>: gender of child, <code class="docutils literal notranslate"><span class="pre">&quot;male&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;female&quot;</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">childHeight</span></code>: height of child in inches.
+“</p></li>
+</ul>
+<p>Do some <a class="reference external" href="https://www.ibm.com/think/topics/exploratory-data-analysis">exploratory data analysis</a>. Plot some of the data using <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>. Look at the relationships between the variables. Here are some questions to think about:</p>
+<ul class="simple">
+<li><p>Are the mother and father’s heights related?</p></li>
+<li><p>Are taller parents more likely to have taller children?</p></li>
+<li><p>Is a child’s height related to their father’s height?</p></li>
+<li><p>Is a child’s height related to their mother’s height?</p></li>
+<li><p>Is a child’s height related to the midparent height?</p></li>
+<li><p>Do children from families with taller parents tend to be taller?</p></li>
+</ul>
+<p>For every question you think about, think about what graph you could make that will help you to address the question.</p>
+<p>You could also look at how to use <a class="reference external" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html">Scipy Stats Pearson Correlation</a> to calculate the correlation between variables.</p>
+<p>If you are feeling very brave, ask me about how to do a permutation test for this data, like the one we saw on the last page…</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">this</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>The Zen of Python, by Tim Peters
-
-Beautiful is better than ugly.
-Explicit is better than implicit.
-Simple is better than complex.
-Complex is better than complicated.
-Flat is better than nested.
-Sparse is better than dense.
-Readability counts.
-Special cases aren't special enough to break the rules.
-Although practicality beats purity.
-Errors should never pass silently.
-Unless explicitly silenced.
-In the face of ambiguity, refuse the temptation to guess.
-There should be one-- and preferably only one --obvious way to do it.
-Although that way may not be obvious at first unless you're Dutch.
-Now is better than never.
-Although never is often better than *right* now.
-If the implementation is hard to explain, it's a bad idea.
-If the implementation is easy to explain, it may be a good idea.
-Namespaces are one honking great idea -- let's do more of those!
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your exploration here.</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p><strong>Simple is better than complex.</strong></p>
-<p><strong>Errors should never pass silently.</strong></p>
-<hr class="docutils" />
-<p><a class="reference internal" href="intro.html"><span class="std std-doc">🏡</span></a>.</p>
 </section>
 
     <script type="text/x-thebe-config">
@@ -572,6 +595,24 @@ Namespaces are one honking great idea -- let's do more of those!
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_12_01_Data_Analysis_with_Pandas.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="scratchpad.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scratchpad</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               

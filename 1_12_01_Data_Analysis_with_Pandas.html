@@ -1,0 +1,2005 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Data Analysis (Permutation Testing) - Mixed martial arts and head trauma &#8212; Introduction to Computer Programming</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '1_12_01_Data_Analysis_with_Pandas';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="canonical" href="https://github.com/pxr687/Intro_Comp_Programming/1_12_01_Data_Analysis_with_Pandas.html" />
+    <link rel="icon" href="_static/logo.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Data Analysis with Pandas - Exercise" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html" />
+    <link rel="prev" title="Introduction to Data Visualisation with matplotlib" href="1_12_00_Data_Visualization.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.jpg" class="logo__image only-light" alt="Introduction to Computer Programming - Home"/>
+    <img src="_static/logo.jpg" class="logo__image only-dark pst-js-only" alt="Introduction to Computer Programming - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    Introduction to Computer Programming
+                </a>
+            </li>
+        </ul>
+        <p aria-level="2" class="caption" role="heading"><span class="caption-text">Class Rules and Assessments</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_01_Class_Rules.html">Class Rules</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_02_Class_Grades_Assignments_Exams.html">How this class is graded</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_02b_Asking_For_Help.html">Helping each other learn, and asking for help</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Basic Python Elements and Grammar</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_03_Introduction_to_Python_and_Jupyter.html">Introduction to Python and Jupyter Notebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_04_0_More_Jupyter_Notebooks.html">More on Jupyter Notebooks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_04_A_Simple_Problem.html">A simple probability problem</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_05_Variables.html">Variables - thinking like a computer (scientist)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_05b_Extra_Variables_Task.html">Extra Variables Task - Python Budget</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_06_Expressions.html">Expressions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_07_Summary_Literals_Variables_Expressions_Functions.html">Summary: Literals, Variables, Expressions and Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_07b_Class_Quiz_Literals_Variables_Expressions_Functions.html">Class Quiz: Literals, Variables, Expressions and Functions</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Data Types</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_08_00_Data_Types.html">Data Types and the <code class="docutils literal notranslate"><span class="pre">type()</span></code> function</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_01_Numbers.html">Numbers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_02_Strings.html">Strings (text)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_03_Changing_Data_Types.html">Changing Data Types, using the <code class="docutils literal notranslate"><span class="pre">int()</span></code>, <code class="docutils literal notranslate"><span class="pre">float()</span></code> and <code class="docutils literal notranslate"><span class="pre">str()</span></code> functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_04_More_On_Numbers.html">More on Numbers - Scientific Notation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_05_More_On_Strings.html">More on Strings -  Multi-line Strings &amp; F-Strings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_05b_Extra_Data_Types_Task.html">Extra Data Types Task - Printing a Receipt</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_06_String_Methods.html">String Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_06b_A_Whole_Book_As_A_Variable.html">A Whole Book as a Variable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_06b_Extra_Strings_Task_ASCII_Art.html">Extra Strings Task - ASCII Art</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_07_Comparison_Operators.html">Comparison Operators and Boolean data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_09_00b_None.html">The <code class="docutils literal notranslate"><span class="pre">NoneType</span></code> Data Type</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_08_05b_Fix_My_Data_Exercise.html">Exercise - Fix my Data</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Statements and Conditionals</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_09_00_Conditional_Statements.html">Conditional Statements - <code class="docutils literal notranslate"><span class="pre">if</span></code> this happens → then that happens</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_09_00b_Extra_Conditional_Statements_Task.html">Extra Conditional Statements Task - Data Validation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_09_00b_Extra_Conditional_Statements_Task_Two.html">Extra Conditional Statements Task - Simple Code for a Video Game</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Collections</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_10_01_Lists.html">Lists</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_01b_List_Methods.html">List Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_02_Dictionaries.html">Dictionaries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_02b_Dictionary_Methods.html">Dictionary Methods</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_02c_List_Dict_Constructors.html">The <code class="docutils literal notranslate"><span class="pre">list()</span></code> and <code class="docutils literal notranslate"><span class="pre">dict()</span></code> constructors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03_NumPy_Arrays_1.html">NumPy and NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03b_Array_Indexing.html">Selecting Values from Numpy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c0_NumPy_Arrays_Functions_Methods.html">NumPy Functions and Numpy Array Methods</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">More on NumPy Arrays</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c1_NumPy_Arrays_Exercise_1.html">NumPy Arrays Exercise 1</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c2_NumPy_Arrays_Extra_Task_1.html">NumPy Arrays Extra Task 1 - Study Routine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c2_NumPy_Arrays_Extra_Task_2.html">NumPy Arrays Extra Task 2 - Dice Betting Game</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c2_NumPy_Arrays_Extra_Task_3.html">NumPy Arrays Extra Task 3 - More Simple Video Game Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03c2_NumPy_Arrays_Extra_Task_4.html">NumPy Arrays Extra Task 4 - More Advanced Study Routine</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03d_Ranges.html">Ranges</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03e_More_Maths_With_Arrays.html">More Maths with Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03f_Filling_Arrays.html">Making and filling arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03g_Boolean_Arrays_Boolean_Indexing.html">Boolean Arrays and Boolean Indexing</a></li>
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_10_03g_Boolean_Arrays_Extra_Task.html">Boolean Arrays Extra Task - Building a Dataset for Analysis</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Iteration &amp; Statistical Simulation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_10_03i_Iteration_For_Loops.html">Iteration - <code class="docutils literal notranslate"><span class="pre">for</span></code> loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03j0_Indentation.html">Indentation, indentation, indentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03j2_Simulation_With_Numpy_Arrays.html">Statistical Simulation with NumPy Arrays</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03j3_More_Statistical_Simulation_Supreme_Court.html">More Statistical Simulation - The Supreme Court</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03k_Simulation_Task.html">Simulation with NumPy Arrays Task: Rock, Paper, Scissors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03l2_While_Loops.html"><code class="docutils literal notranslate"><span class="pre">while</span></code> loops</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03l_Break_and_Continue.html"><code class="docutils literal notranslate"><span class="pre">break</span></code> and <code class="docutils literal notranslate"><span class="pre">continue</span></code> - extra ways to control your <code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03m_In_Class_Assignment.html">In-Class Assignment: More <code class="docutils literal notranslate"><span class="pre">for</span></code> You</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_03n_Extra_Looping_Task.html">Extra Looping Task : Branching <code class="docutils literal notranslate"><span class="pre">for</span></code> loop</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="scratchpad.html">Scratchpad</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-launch-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Launch interactive content">
+    <i class="fas fa-rocket"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https:///mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/1_12_01_Data_Analysis_with_Pandas.ipynb" target="_blank"
+   class="btn btn-sm dropdown-item"
+   title="Launch on Binder"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  
+    <img alt="Binder logo" src="_static/images/logo_binder.svg">
+  </span>
+<span class="btn__text-container">Binder</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="initThebeSBT()"
+  class="btn btn-sm btn-launch-thebe dropdown-item"
+  title="Launch Thebe"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-play"></i>
+  </span>
+<span class="btn__text-container">Live Code</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/1_12_01_Data_Analysis_with_Pandas.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context">Context</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-and-testing-hypotheses">Specifying and testing hypotheses</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-potential-confounding-variables">Investigating potential confounding variables</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="data-analysis-permutation-testing-mixed-martial-arts-and-head-trauma">
+<h1>Data Analysis (Permutation Testing) - Mixed martial arts and head trauma<a class="headerlink" href="#data-analysis-permutation-testing-mixed-martial-arts-and-head-trauma" title="Link to this heading">#</a></h1>
+<p>This notebook is a brief tutorial on how to get a dataset from the internet, clean the data so it can be analysed, and then begin analysing it to investigate a research question. This is not a complete analysis, but is shows the first steps involved in data analysis.</p>
+<section id="context">
+<h2>Context<a class="headerlink" href="#context" title="Link to this heading">#</a></h2>
+<p>Mixed martial arts (MMA) is a combat sport that allows strikes to the head in the form of punches, elbow strikes, knee strikes and kicks. In their review, Schlegel et al (2021) report that the estimated incidence of head trauma is between 58% and 78% of all injuries in the sport.</p>
+<p>Further, Schlegel et al (2021) report that MMA fighters exhibit impaired processing speed, verbal memory and psychomotor speed, presumably as a result of repeated blows to the head, concussions and/or resultant loss of consciousness. In fact, multiple medical societies have called for mixed martial arts (MMA) to be banned, due to the inherent risk of serious acute injury, and of chronic traumatic encephalopathy (Schlegel et al, 2021).</p>
+<p>Let’s say I’m interested in the following question:</p>
+<blockquote>
+<div><p><i> ‘Is mixed martial arts more dangerous, with regard to serious head trauma, for males or females?’ </i></p>
+</div></blockquote>
+<p>To investigate this I can use the dataset hosted at: <a class="reference external" href="https://www.kaggle.com/mdabbert/ultimate-ufc-dataset">https://www.kaggle.com/mdabbert/ultimate-ufc-dataset</a></p>
+<p>I’ve downloaded the <code class="docutils literal notranslate"><span class="pre">ufc-master.csv</span></code> file, for which the ‘About this file’ section states:</p>
+<blockquote>
+<div><p>‘A combination of multiple UFC datasets. Includes every UFC fight from mid 2010 until the present. Rows refer to individual bouts. Columns offer features of the fighters and the fight itself.’</p>
+</div></blockquote>
+<p>This .csv file contains data from all the fights since 2010 in a specific MMA organization. I have downloaded and unzipped the data file, and moved it into my working directory. In order to import it using just it’s file name, the file must be in the working directory of jupyter notebook, or your Deepnote notebook, see: <a class="reference external" href="https://stackoverflow.com/questions/15680463/change-ipython-jupyter-notebook-working-directory">https://stackoverflow.com/questions/15680463/change-ipython-jupyter-notebook-working-directory</a></p>
+<p><i> Hint: </i> you can use the command <code class="docutils literal notranslate"><span class="pre">pwd</span></code> to see what your working directory is currently (see the cell below). You can change the working directory using the command <code class="docutils literal notranslate"><span class="pre">cd</span></code> (for ‘change directory’) followed by the path of the directory you want to use as the working directory. E.g. <code class="docutils literal notranslate"><span class="pre">cd</span> <span class="pre">&quot;C:\Users\username\Desktop&quot;</span></code>.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">pwd</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'C:\\Users\\WIN11\\Intro_Comp_Programming'
+</pre></div>
+</div>
+</div>
+</div>
+<p>To have a look at the dataset, I import it in the following way:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># importing the libraries I will need</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="c1"># importing the data</span>
+<span class="n">df_orig</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'data/ufc-master.csv'</span><span class="p">)</span>
+
+<span class="c1"># show the first 5 rows</span>
+<span class="n">df_orig</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>C:\Users\WIN11\AppData\Local\Temp\ipykernel_2800\292885427.py:7: DtypeWarning: Columns (79: B_match_weightclass_rank, 80: R_match_weightclass_rank) have mixed types. Specify dtype option on import or set low_memory=False.
+  df_orig = pd.read_csv('data/ufc-master.csv')
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>R_fighter</th>
+      <th>B_fighter</th>
+      <th>R_odds</th>
+      <th>B_odds</th>
+      <th>R_ev</th>
+      <th>B_ev</th>
+      <th>date</th>
+      <th>location</th>
+      <th>country</th>
+      <th>Winner</th>
+      <th>...</th>
+      <th>R_td_attempted_bout</th>
+      <th>B_td_attempted_bout</th>
+      <th>R_td_pct_bout</th>
+      <th>B_td_pct_bout</th>
+      <th>R_sub_attempts_bout</th>
+      <th>B_sub_attempts_bout</th>
+      <th>R_pass_bout</th>
+      <th>B_pass_bout</th>
+      <th>R_rev_bout</th>
+      <th>B_rev_bout</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>Alistair Overeem</td>
+      <td>Alexander Volkov</td>
+      <td>150</td>
+      <td>-182</td>
+      <td>150.000000</td>
+      <td>54.945055</td>
+      <td>2/6/2021</td>
+      <td>Las Vegas, Nevada, USA</td>
+      <td>USA</td>
+      <td>Blue</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>Cory Sandhagen</td>
+      <td>Frankie Edgar</td>
+      <td>-400</td>
+      <td>300</td>
+      <td>25.000000</td>
+      <td>300.000000</td>
+      <td>2/6/2021</td>
+      <td>Las Vegas, Nevada, USA</td>
+      <td>USA</td>
+      <td>Red</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Alexandre Pantoja</td>
+      <td>Manel Kape</td>
+      <td>-125</td>
+      <td>100</td>
+      <td>80.000000</td>
+      <td>100.000000</td>
+      <td>2/6/2021</td>
+      <td>Las Vegas, Nevada, USA</td>
+      <td>USA</td>
+      <td>Red</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>Diego Ferreira</td>
+      <td>Beneil Dariush</td>
+      <td>-125</td>
+      <td>105</td>
+      <td>80.000000</td>
+      <td>105.000000</td>
+      <td>2/6/2021</td>
+      <td>Las Vegas, Nevada, USA</td>
+      <td>USA</td>
+      <td>Blue</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>Michael Johnson</td>
+      <td>Clay Guida</td>
+      <td>-225</td>
+      <td>175</td>
+      <td>44.444444</td>
+      <td>175.000000</td>
+      <td>2/6/2021</td>
+      <td>Las Vegas, Nevada, USA</td>
+      <td>USA</td>
+      <td>Blue</td>
+      <td>...</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>5 rows × 137 columns</p>
+</div></div></div>
+</div>
+<p>If you look at the top of the dataframe output above, there is a <code class="docutils literal notranslate"><span class="pre">DtypeWarning</span></code>. This applies to <code class="docutils literal notranslate"><span class="pre">Columns</span> <span class="pre">(79,80)</span></code>. So let’s have a look at those to see what might be causing the warning, which I may need to fix if I want to use data from those columns:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># checking the columns mentioned in the warning above (I'm not interested in them, so not investigating further)</span>
+<span class="n">df_orig</span><span class="o">.</span><span class="n">iloc</span><span class="p">[:,</span> <span class="mi">79</span><span class="p">:</span><span class="mi">81</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>B_match_weightclass_rank</th>
+      <th>R_match_weightclass_rank</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>6</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>4</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>NaN</td>
+      <td>5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>13</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>4561</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4562</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4563</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4564</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <th>4565</th>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<p>4566 rows × 2 columns</p>
+</div></div></div>
+</div>
+<p>The warning is caused by some observations in each column having different data times. This could be a problem, but as it happens I’m not interested in those columns, so will not investigate the warning further.</p>
+<p>I’d like to get an idea of what variables are in the dataset, to work out how I can investigate my research question:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># seeing what variables are in the dataset</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">df_orig</span><span class="o">.</span><span class="n">columns</span><span class="p">))</span>
+<span class="n">df_orig</span><span class="o">.</span><span class="n">columns</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>137
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Index(['R_fighter', 'B_fighter', 'R_odds', 'B_odds', 'R_ev', 'B_ev', 'date',
+       'location', 'country', 'Winner',
+       ...
+       'R_td_attempted_bout', 'B_td_attempted_bout', 'R_td_pct_bout',
+       'B_td_pct_bout', 'R_sub_attempts_bout', 'B_sub_attempts_bout',
+       'R_pass_bout', 'B_pass_bout', 'R_rev_bout', 'B_rev_bout'],
+      dtype='str', length=137)
+</pre></div>
+</div>
+</div>
+</div>
+<p>By default, pandas has truncated the output above, showing only a subset of the 137 variables in the dataset. I’d like to see all of them. To do this I can use:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># overcoming the truncation</span>
+
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">df_orig</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+    
+<span class="c1"># using list(df_orig.columns) would also work</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>R_fighter
+B_fighter
+R_odds
+B_odds
+R_ev
+B_ev
+date
+location
+country
+Winner
+title_bout
+weight_class
+gender
+no_of_rounds
+B_current_lose_streak
+B_current_win_streak
+B_draw
+B_avg_SIG_STR_landed
+B_avg_SIG_STR_pct
+B_avg_SUB_ATT
+B_avg_TD_landed
+B_avg_TD_pct
+B_longest_win_streak
+B_losses
+B_total_rounds_fought
+B_total_title_bouts
+B_win_by_Decision_Majority
+B_win_by_Decision_Split
+B_win_by_Decision_Unanimous
+B_win_by_KO/TKO
+B_win_by_Submission
+B_win_by_TKO_Doctor_Stoppage
+B_wins
+B_Stance
+B_Height_cms
+B_Reach_cms
+B_Weight_lbs
+R_current_lose_streak
+R_current_win_streak
+R_draw
+R_avg_SIG_STR_landed
+R_avg_SIG_STR_pct
+R_avg_SUB_ATT
+R_avg_TD_landed
+R_avg_TD_pct
+R_longest_win_streak
+R_losses
+R_total_rounds_fought
+R_total_title_bouts
+R_win_by_Decision_Majority
+R_win_by_Decision_Split
+R_win_by_Decision_Unanimous
+R_win_by_KO/TKO
+R_win_by_Submission
+R_win_by_TKO_Doctor_Stoppage
+R_wins
+R_Stance
+R_Height_cms
+R_Reach_cms
+R_Weight_lbs
+R_age
+B_age
+lose_streak_dif
+win_streak_dif
+longest_win_streak_dif
+win_dif
+loss_dif
+total_round_dif
+total_title_bout_dif
+ko_dif
+sub_dif
+height_dif
+reach_dif
+age_dif
+sig_str_dif
+avg_sub_att_dif
+avg_td_dif
+empty_arena
+constant_1
+B_match_weightclass_rank
+R_match_weightclass_rank
+R_Women's Flyweight_rank
+R_Women's Featherweight_rank
+R_Women's Strawweight_rank
+R_Women's Bantamweight_rank
+R_Heavyweight_rank
+R_Light Heavyweight_rank
+R_Middleweight_rank
+R_Welterweight_rank
+R_Lightweight_rank
+R_Featherweight_rank
+R_Bantamweight_rank
+R_Flyweight_rank
+R_Pound-for-Pound_rank
+B_Women's Flyweight_rank
+B_Women's Featherweight_rank
+B_Women's Strawweight_rank
+B_Women's Bantamweight_rank
+B_Heavyweight_rank
+B_Light Heavyweight_rank
+B_Middleweight_rank
+B_Welterweight_rank
+B_Lightweight_rank
+B_Featherweight_rank
+B_Bantamweight_rank
+B_Flyweight_rank
+B_Pound-for-Pound_rank
+better_rank
+finish
+finish_details
+finish_round
+finish_round_time
+total_fight_time_secs
+R_kd_bout
+B_kd_bout
+R_sig_str_landed_bout
+B_sig_str_landed_bout
+R_sig_str_attempted_bout
+B_sig_str_attempted_bout
+R_sig_str_pct_bout
+B_sig_str_pct_bout
+R_tot_str_landed_bout
+B_tot_str_landed_bout
+R_tot_str_attempted_bout
+B_tot_str_attempted_bout
+R_td_landed_bout
+B_td_landed_bout
+R_td_attempted_bout
+B_td_attempted_bout
+R_td_pct_bout
+B_td_pct_bout
+R_sub_attempts_bout
+B_sub_attempts_bout
+R_pass_bout
+B_pass_bout
+R_rev_bout
+B_rev_bout
+</pre></div>
+</div>
+</div>
+</div>
+<p>Because I’m interested in whether the risk of knockout/technical knockout is greater for males or females in mixed martial arts
+contests, I’d like to calculate the proportion of contests which end in a knockout, and compare this for male and female athletes.</p>
+<p>So I extract just the variables I need, which for now are <code class="docutils literal notranslate"><span class="pre">gender</span></code> and <code class="docutils literal notranslate"><span class="pre">finish</span></code>. (<code class="docutils literal notranslate"><span class="pre">finish</span></code> contains information about how the contest ended: by judges’ decision, by knockout, by submission etc.):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># creating a dataframe which contains only the variables I need</span>
+<span class="n">df</span> <span class="o">=</span> <span class="n">df_orig</span><span class="p">[[</span><span class="s1">'gender'</span><span class="p">,</span><span class="s1">'finish'</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">dropna</span><span class="p">()</span>
+        
+<span class="n">df</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gender</th>
+      <th>finish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>211</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>212</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>213</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>214</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>215</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>4561</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4562</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4563</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4564</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>4565</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+  </tbody>
+</table>
+<p>4118 rows × 2 columns</p>
+</div></div></div>
+</div>
+<p>It’s useful at this point to use the <code class="docutils literal notranslate"><span class="pre">.unique()</span></code> pandas method, to check what unique values are in each column (especially if you’re dealing with categorical data, as we are here):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;StringArray&gt;
+['MALE', 'FEMALE']
+Length: 2, dtype: str
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;StringArray&gt;
+['U-DEC', 'SUB', 'S-DEC', 'KO/TKO', 'M-DEC', 'DQ', 'Overturned']
+Length: 7, dtype: str
+</pre></div>
+</div>
+</div>
+</div>
+<p>Looking at the unique values in each column is useful for a few reasons. It lets us check if there are mixed datatypes (or nan values). If there are, we will probably need to clean the columns, as mixed data types can cause errors (e.g. if a function expects a certain data type, it will not work on mixed data. This would be be a problem if we wanted to analyse data from the two columns mentioned in the <code class="docutils literal notranslate"><span class="pre">DtypeWarning</span></code> earlier in the notebook).</p>
+<p>Checking the unique values in a column also let’s us look for data entry errors (misspellings etc.), which in this case might cause us to miscount the number of knockouts etc. if some of the entries are misspelled.</p>
+<p>In this case the values look fine, so I can proceed to making separate dataframes, one for the female athletes and one for the male athletes:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># creating a dataframe of just female athletes</span>
+<span class="n">female</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'FEMALE'</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">female</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gender</th>
+      <th>finish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>213</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>216</th>
+      <td>FEMALE</td>
+      <td>SUB</td>
+    </tr>
+    <tr>
+      <th>219</th>
+      <td>FEMALE</td>
+      <td>SUB</td>
+    </tr>
+    <tr>
+      <th>223</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>225</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>3542</th>
+      <td>FEMALE</td>
+      <td>S-DEC</td>
+    </tr>
+    <tr>
+      <th>3559</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>3610</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>3628</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>3673</th>
+      <td>FEMALE</td>
+      <td>SUB</td>
+    </tr>
+  </tbody>
+</table>
+<p>379 rows × 2 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># another dataframe for just male athletes</span>
+<span class="n">male</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'MALE'</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">male</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gender</th>
+      <th>finish</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>211</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>212</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>214</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>215</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>217</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>4561</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4562</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4563</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+    </tr>
+    <tr>
+      <th>4564</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+    <tr>
+      <th>4565</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+    </tr>
+  </tbody>
+</table>
+<p>3739 rows × 2 columns</p>
+</div></div></div>
+</div>
+</section>
+</section>
+<section id="specifying-and-testing-hypotheses">
+<h1>Specifying and testing hypotheses<a class="headerlink" href="#specifying-and-testing-hypotheses" title="Link to this heading">#</a></h1>
+<p>Remember, the research question for this analysis is:</p>
+<blockquote>
+<div><p><i> ‘Is mixed martial arts more dangerous, with regard to serious head trauma, for males or females?’ </i></p>
+</div></blockquote>
+<p>So let’s begin by specifying our null hypothesis:</p>
+<p><span class="math notranslate nohighlight">\(h_0\)</span> : the proportion of contests ending via knockout is the same for males and females</p>
+<p>and our alternate hypothesis:</p>
+<p><span class="math notranslate nohighlight">\(h_1\)</span> : the proportion of contests ending via knockout is <b> not </b> the same for males and females</p>
+<p>Let’s think about what these hypotheses mean. If the null hypothesis is true, then an athlete’s gender has no relationship to their risk of getting knocked out: our best bet for predicting an indvidual’s risk of getting knocked out is the <em>overall</em> proportion of contests that end via knockout.</p>
+<p>If the alternate hypothesis is true, then an athlete’s gender has a predictive relationship to their risk of getting knocked out: our best bet for predicting an indvidual’s risk of getting knocked out is the proportion of contests <em>involving athletes of that gender</em> that end via knockout.</p>
+<p>Put another way, let’s call the proportion of all fights which end in knockouts, regardless of the gender of the competitors, the <em>unconditional knockout risk</em>. Let’s call the proportion of male fights ending by knockout the <em>conditional male knockout risk</em>. And let’s call the proportion of female fights ending by knockout the <em>conditional male knockout risk</em>.</p>
+<p>The null hypothesis states gender is not a significant predictor of knockout risk, so the <em>conditional male knockout risk</em> and the <em>conditional female knockout risk</em> should both equal the <em>unconditional knockout risk</em>.</p>
+<p>The alternate hypothesis states that at least one of the conditional risks is NOT equal to the unconditional knockout risk. E.g. gender is a significant predictor of knockout risk.</p>
+<p>I’m going to use the <code class="docutils literal notranslate"><span class="pre">np.count_nonzero()</span></code> function to calculate these proportions, and print them out, to get an idea of which hypothesis might be correct:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># calculating the proportion of contests ending via knockout, regardless of gender</span>
+<span class="n">unconditional_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+<span class="c1"># printing out the overall proportion of knockouts, regardless of gender</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">unconditional_ko_proportion</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+
+<span class="c1"># calculating the proportion of contests ending via knockout for female contestants</span>
+<span class="n">female_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">female</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">female</span><span class="p">)</span>
+
+<span class="c1"># printing out the female KO proportion</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Female contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">female_ko_proportion</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+
+<span class="c1"># calculating the proportion of contests ending via knockout for male contestants</span>
+<span class="n">male_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">male</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">male</span><span class="p">)</span>
+
+<span class="c1"># printing out the male KO proportion</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Male contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">male_ko_proportion</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Contests ended in (technical) knockouts 31.738708110733366 % of the time.
+Female contests ended in (technical) knockouts 17.41424802110818 % of the time.
+Male contests ended in (technical) knockouts 33.19069269858251 % of the time.
+</pre></div>
+</div>
+</div>
+</div>
+<p>At a first pass, it looks like MMA, based on this dataset, might carry a larger risk of head trauma for male athletes.</p>
+<p>Let’s illustrate that graphically, using the proportions just calculated:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s1">'Female'</span><span class="p">,</span> <span class="s1">'Male'</span><span class="p">],</span> <span class="p">[</span><span class="n">female_ko_proportion</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="n">male_ko_proportion</span><span class="o">*</span><span class="mi">100</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'red'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'%'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Percentage of figts ending via KO or TKO'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/282af875e4ba5f8a25e5742242350d1ab8a3093a853e99e0851fe5352fd6b2f6.png" src="_images/282af875e4ba5f8a25e5742242350d1ab8a3093a853e99e0851fe5352fd6b2f6.png" />
+</div>
+</div>
+<p>Again, from the graph, it certainly looks like the risk of knockout is greater for male fighters.</p>
+<p>Before performing any further analyses, we will need a summary statistic of this effect.</p>
+<p>One option is the <em>risk difference</em>, which is just the difference in the proportions (the proportion of female KOs minus the proportion of male KOs, or vice versa):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># calculating the risk difference</span>
+<span class="n">risk_difference</span> <span class="o">=</span> <span class="n">female_ko_proportion</span> <span class="o">-</span> <span class="n">male_ko_proportion</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">risk_difference</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-0.15776444677474327
+</pre></div>
+</div>
+</div>
+</div>
+<p>So, there is about 15.7% greater risk of being knocked out for males, relative to females.</p>
+<p>Could this effect be fluke though? E.g. consider the whole population of interest, which is all MMA fights in all organizations, rather than just the ones in this dataset; which are from one organization. You can think of the fights in this dataset as a subset of that wider population of all MMA fights.</p>
+<p>If there is no greater risk of being knocked out, given being male, in that population, then the effect in this dataset must be a fluke (e.g. an effect/pattern in a sample that is not reflective of the pattern in the underlying population).</p>
+<p>Statistical tests - like t-tests, ANOVAs, permutation tests etc. - allow us to estimate the probability of observing an effect as large as the one we observed if we were sampling from a population where in fact there was no effect.</p>
+<p>We will use the now familiar permutation test:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># permutation testing the risk difference </span>
+
+<span class="c1"># setting the number of iterations</span>
+<span class="n">n_iters</span> <span class="o">=</span> <span class="mi">10000</span>
+
+<span class="c1"># copying the dataframe for the simulation, to avoid overwriting the original data</span>
+<span class="n">df_sim</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># creating an array to store the results of the simulation</span>
+<span class="n">simulation_results</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_iters</span><span class="p">)</span>
+
+<span class="c1"># a for loop reading, 'for 10000 repeats...'</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_iters</span><span class="p">):</span>
+    
+    <span class="c1"># shuffling the finishes around, removing any association between finish type and gender</span>
+    <span class="n">df_sim</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">df_sim</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">])</span>
+    
+    <span class="c1"># creating a separate dataframe for female athletes, from the shuffled data</span>
+    <span class="n">fake_female</span> <span class="o">=</span> <span class="n">df_sim</span><span class="p">[</span><span class="n">df_sim</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'FEMALE'</span><span class="p">]</span>
+    
+    <span class="c1"># creating a separate dataframe for male athletes, from the shuffled data</span>
+    <span class="n">fake_male</span> <span class="o">=</span> <span class="n">df_sim</span><span class="p">[</span><span class="n">df_sim</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'MALE'</span><span class="p">]</span>
+    
+    <span class="c1"># calculating the female KO proportion, from the shuffled data</span>
+    <span class="n">fake_female_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">fake_female</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">fake_female</span><span class="p">)</span>
+    
+    <span class="c1"># calculating the male KO proportion, from the shuffled data</span>
+    <span class="n">fake_male_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">fake_male</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">fake_male</span><span class="p">)</span>
+    
+    <span class="c1"># calculating the risk difference, from the shuffled data</span>
+    <span class="n">fake_risk_difference</span> <span class="o">=</span> <span class="n">fake_female_ko_proportion</span> <span class="o">-</span> <span class="n">fake_male_ko_proportion</span>
+    
+    <span class="c1"># putting the simulated risk difference in the results array</span>
+    <span class="n">simulation_results</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">fake_risk_difference</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plotting the simulated risk differences along with the actual risk difference</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">simulation_results</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Simulated Risk Differences'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Frequency'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">risk_difference</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">'red'</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="s1">'actual risk difference'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># calculating a p-value (the probability of getting our result, if the null hypothesis was true)</span>
+<span class="n">p_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">simulation_results</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">risk_difference</span><span class="p">))</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">simulation_results</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'P ='</span><span class="p">,</span> <span class="n">p_value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/934184ac6702c94729ec16d29ab521470edc270f625fc643e4e7ef6f4b395cd5.png" src="_images/934184ac6702c94729ec16d29ab521470edc270f625fc643e4e7ef6f4b395cd5.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>P = 0.0
+</pre></div>
+</div>
+</div>
+</div>
+<p>So it seems we can be confident that there is a real effect here: the risk of being knocked out is higher for males, and the risk difference is statistically significant, based on the permutation test.</p>
+<p>But is being male the actual risk factor, or could it be something that correlates with being male that increases the risk of knockout, rather than being male per se?</p>
+</section>
+<section id="investigating-potential-confounding-variables">
+<h1>Investigating potential confounding variables<a class="headerlink" href="#investigating-potential-confounding-variables" title="Link to this heading">#</a></h1>
+<p>To test competing explanations of the significant risk difference we can try and use <em>statistical control</em>. This is where we try to eliminate the influence of other factors, and see if the effect remains. E.g. we want to rule out explanations which say that an additional confounding variable explains the association between knockout risk and being male, rather than being male per se being the risk factor.</p>
+<p>For instance, does the risk difference we just calculated remain if we factor in weight class? From inspecting the unique weight class values we can see that women compete in lower weight classes e.g. there is not a “Women’s Heavyweight” etc. weight class.</p>
+<p>Maybe the increased risk of knockout could be explained by weight, rather than gender?:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># looking at the weight classes</span>
+<span class="n">df_orig</span><span class="p">[</span><span class="s1">'weight_class'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>&lt;StringArray&gt;
+[          'Heavyweight',          'Bantamweight',             'Flyweight',
+           'Lightweight',     'Light Heavyweight',     'Women's Flyweight',
+         'Featherweight',          'Middleweight',   'Women's Strawweight',
+  'Women's Bantamweight',          'Catch Weight',          'Welterweight',
+ 'Women's Featherweight']
+Length: 13, dtype: str
+</pre></div>
+</div>
+</div>
+</div>
+<p>If we control for weight, does the significant risk difference remain? One way of testing this is to perform the permutation test within a weight class that both males and females compete in, so weight is held roughly equal, and we can get some evidence about whether the risk difference is due to gender or due to males tending to compete in heavier weight classes.</p>
+<p>Let’s use the bantamweight weight class, as there is both a male and female bantamweight class, based on the array shown in the output of the cell above.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># looking just at male and female bantamweights, to see if the risk difference in knockouts remains when weight is equal</span>
+
+<span class="c1"># creating a dataframe just containing the data for bantamweights</span>
+<span class="n">bantamweights</span> <span class="o">=</span> <span class="n">df_orig</span><span class="p">[(</span><span class="n">df_orig</span><span class="p">[</span><span class="s1">'weight_class'</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Women's Bantamweight"</span><span class="p">)</span> <span class="o">|</span> <span class="p">(</span><span class="n">df_orig</span><span class="p">[</span><span class="s1">'weight_class'</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"Bantamweight"</span><span class="p">)]</span>
+
+<span class="n">bantamweights</span> <span class="o">=</span> <span class="n">bantamweights</span><span class="p">[[</span><span class="s1">'gender'</span><span class="p">,</span> <span class="s1">'finish'</span><span class="p">,</span> <span class="s1">'weight_class'</span><span class="p">]]</span>
+
+<span class="c1"># dropping nan values</span>
+<span class="n">bantamweights</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">inplace</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span>
+
+<span class="c1">#creating a dataframe for female bantamweights</span>
+<span class="n">female_bantamweights</span> <span class="o">=</span> <span class="n">bantamweights</span><span class="p">[</span><span class="n">bantamweights</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'FEMALE'</span><span class="p">]</span>
+
+<span class="c1">#creating a dataframe for male bantamweights</span>
+<span class="n">male_bantamweights</span> <span class="o">=</span> <span class="n">bantamweights</span><span class="p">[</span><span class="n">bantamweights</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'MALE'</span><span class="p">]</span>
+
+<span class="n">display</span><span class="p">(</span><span class="n">female_bantamweights</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">male_bantamweights</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gender</th>
+      <th>finish</th>
+      <th>weight_class</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>271</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>308</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>323</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>340</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>383</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>3542</th>
+      <td>FEMALE</td>
+      <td>S-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>3559</th>
+      <td>FEMALE</td>
+      <td>U-DEC</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>3610</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>3628</th>
+      <td>FEMALE</td>
+      <td>KO/TKO</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+    <tr>
+      <th>3673</th>
+      <td>FEMALE</td>
+      <td>SUB</td>
+      <td>Women's Bantamweight</td>
+    </tr>
+  </tbody>
+</table>
+<p>131 rows × 3 columns</p>
+</div></div><div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>gender</th>
+      <th>finish</th>
+      <th>weight_class</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>221</th>
+      <td>MALE</td>
+      <td>S-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>231</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>233</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>256</th>
+      <td>MALE</td>
+      <td>KO/TKO</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>273</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>...</th>
+      <td>...</td>
+      <td>...</td>
+      <td>...</td>
+    </tr>
+    <tr>
+      <th>4310</th>
+      <td>MALE</td>
+      <td>S-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>4329</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>4332</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>4346</th>
+      <td>MALE</td>
+      <td>U-DEC</td>
+      <td>Bantamweight</td>
+    </tr>
+    <tr>
+      <th>4374</th>
+      <td>MALE</td>
+      <td>SUB</td>
+      <td>Bantamweight</td>
+    </tr>
+  </tbody>
+</table>
+<p>417 rows × 3 columns</p>
+</div></div></div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># calculating the KO proportions for bantamweights</span>
+
+<span class="c1"># the bantamweight KO proportion, regardless of gender</span>
+<span class="n">unconditional_ko_proportion_bantamweights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">bantamweights</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">bantamweights</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Bantamweight contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">unconditional_ko_proportion_bantamweights</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+
+<span class="c1"># the female bantamweight KO proportion</span>
+<span class="n">female_ko_proportion_bantamweights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">female_bantamweights</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">female_bantamweights</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Female bantamweight contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">female_ko_proportion_bantamweights</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+
+<span class="c1"># the male bantamweight KO proportion</span>
+<span class="n">male_ko_proportion_bantamweights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">male_bantamweights</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">male_bantamweights</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Male bantamweight contests ended in (technical) knockouts'</span><span class="p">,</span> <span class="n">male_ko_proportion_bantamweights</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="s1">'</span><span class="si">% o</span><span class="s1">f the time.'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Bantamweight contests ended in (technical) knockouts 26.277372262773724 % of the time.
+Female bantamweight contests ended in (technical) knockouts 27.480916030534353 % of the time.
+Male bantamweight contests ended in (technical) knockouts 25.899280575539567 % of the time.
+</pre></div>
+</div>
+</div>
+</div>
+<p>It appears that, at least for this weight class, when we control for weight, the association between knockouts and gender reverses. Female bantamweights are more likely to get knocked out than male batamweights.</p>
+<p>Let’s calculate the bantamweight risk difference:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">bantamweight_risk_difference</span> <span class="o">=</span> <span class="n">female_ko_proportion_bantamweights</span> <span class="o">-</span> <span class="n">male_ko_proportion_bantamweights</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bantamweight_risk_difference</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0.015816354549947842
+</pre></div>
+</div>
+</div>
+</div>
+<p>OK, so female bantamweights are about 1.58% more likely to get knocked out than male bantamweights:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">bar</span><span class="p">([</span><span class="s1">'Female'</span><span class="p">,</span> <span class="s1">'Male'</span><span class="p">],</span> <span class="p">[</span><span class="n">female_ko_proportion_bantamweights</span><span class="o">*</span><span class="mi">100</span><span class="p">,</span> <span class="n">male_ko_proportion_bantamweights</span><span class="o">*</span><span class="mi">100</span><span class="p">],</span> <span class="n">color</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'red'</span><span class="p">,</span> <span class="s1">'blue'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'%'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Percentage of bantamweight figts ending via KO or TKO'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/03eaa2c541bd76e93c43a51aa812ad40903f3afda99f605ebbde791c87a106ce.png" src="_images/03eaa2c541bd76e93c43a51aa812ad40903f3afda99f605ebbde791c87a106ce.png" />
+</div>
+</div>
+<p>We can again test if this difference is likely to be a fluke:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># permutation testing the bantamweight risk difference</span>
+
+<span class="c1"># setting the number of iterations for the test</span>
+<span class="n">n_iters</span> <span class="o">=</span> <span class="mi">10000</span>
+
+<span class="c1"># copying the bantamweights df, to avoid overwriting the original data</span>
+<span class="n">bantamweights_sim</span> <span class="o">=</span> <span class="n">bantamweights</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="c1"># creating an array to store the results</span>
+<span class="n">simulation_results</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_iters</span><span class="p">)</span>
+
+<span class="c1"># for loop for the simulation</span>
+<span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">n_iters</span><span class="p">):</span>
+    
+    <span class="c1"># shuffling the finishes, removing any association between gender and finish type</span>
+    <span class="n">bantamweights_sim</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">permutation</span><span class="p">(</span><span class="n">bantamweights_sim</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">])</span>
+    
+    <span class="c1"># a df for the shuffled female data</span>
+    <span class="n">fake_female</span> <span class="o">=</span> <span class="n">bantamweights_sim</span><span class="p">[</span><span class="n">bantamweights_sim</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'FEMALE'</span><span class="p">]</span>
+    
+    <span class="c1"># a df for the shuffled male data</span>
+    <span class="n">fake_male</span> <span class="o">=</span> <span class="n">bantamweights_sim</span><span class="p">[</span><span class="n">bantamweights_sim</span><span class="p">[</span><span class="s1">'gender'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'MALE'</span><span class="p">]</span>
+    
+    <span class="c1"># female ko proportion from the shuffled data</span>
+    <span class="n">fake_female_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">fake_female</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">fake_female</span><span class="p">)</span>
+    
+    <span class="c1"># male ko proportion from the shuffled data</span>
+    <span class="n">fake_male_ko_proportion</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">fake_male</span><span class="p">[</span><span class="s1">'finish'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'KO/TKO'</span><span class="p">)</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">fake_male</span><span class="p">)</span>
+    
+    <span class="c1"># simulated risk difference</span>
+    <span class="n">fake_risk_difference</span> <span class="o">=</span> <span class="n">fake_female_ko_proportion</span> <span class="o">-</span> <span class="n">fake_male_ko_proportion</span>
+    
+    <span class="c1"># adding the simulated risk difference to the results array</span>
+    <span class="n">simulation_results</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">fake_risk_difference</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># plotting the simulation results</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">simulation_results</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Simulated Risk Differences (Bantamweights)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Frequency'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span><span class="n">bantamweight_risk_difference</span><span class="p">,</span> <span class="n">markersize</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">color</span> <span class="o">=</span> <span class="s1">'red'</span><span class="p">)</span> 
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+
+<span class="c1"># calculating a p-value (the probability of getting our result, if the null hypothesis was true e.g. there is no difference </span>
+<span class="c1"># in the population that the data was sample from, in this case, all bantamweight mma contests)</span>
+<span class="n">p_value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">simulation_results</span> <span class="o">&gt;=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">bantamweight_risk_difference</span><span class="p">))</span><span class="o">/</span><span class="nb">len</span><span class="p">(</span><span class="n">simulation_results</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s1">'P ='</span><span class="p">,</span> <span class="n">p_value</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/cbe28def86eaac9d3824de6edd8f6a56e71509a555a7e02f7935271e76ca63f5.png" src="_images/cbe28def86eaac9d3824de6edd8f6a56e71509a555a7e02f7935271e76ca63f5.png" />
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>P = 0.4074
+</pre></div>
+</div>
+</div>
+</div>
+<p>On the basis of this preliminary analysis, it appears that, within the same (bantamweight) weight class, males are not significantly more likely to be knocked out than females. It is therefore possible than the risk difference observed across all weight classes (males more likely to be knocked out) is due to weight, rather than to gender.</p>
+</section>
+<section id="summary">
+<h1>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h1>
+<p>This has been a brief tutorial on how to get a dataset from the internet, how to clean it, and how to begin analysing the data. It is not a complete analysis, there are many other hypotheses we could test to try and answer the research question, and to rule out competing hypotheses (by testing within other weight classes, for instance). But this notebook has shown the first steps in a data analysis: get the data, clean the data, specify hypotheses, test the hypotheses, test alternate explanations for the results…</p>
+</section>
+<section id="references">
+<h1>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h1>
+<p>Schlegel, P., Novotny, M., Valis, M., &amp; Klimova, B. (2021). Head injury in mixed martial arts: a review of epidemiology, affected brain structures and risks of cognitive decline. The Physician and sportsmedicine, 49(4), 371-380. (<a class="reference external" href="https://www.tandfonline.com/doi/pdf/10.1080/00913847.2021.1885966?casa_token=hJMdEByhs68AAAAA:ER6lGZkkcWXlMr4czxbQ6db7KvrPrKZJ4SpR0wD6AGtjyJPMtxftqfoiLnt37QVYUCcvWaRmsCf6UA">https://www.tandfonline.com/doi/pdf/10.1080/00913847.2021.1885966?casa_token=hJMdEByhs68AAAAA:ER6lGZkkcWXlMr4czxbQ6db7KvrPrKZJ4SpR0wD6AGtjyJPMtxftqfoiLnt37QVYUCcvWaRmsCf6UA</a>)</p>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "pxr687/Intro_Comp_Programming",
+            ref: "main",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="1_12_00_Data_Visualization.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data Analysis with Pandas - Exercise</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#context">Context</a></li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-and-testing-hypotheses">Specifying and testing hypotheses</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#investigating-potential-confounding-variables">Investigating potential confounding variables</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Peter Rush (partly adapted from material by Matthew Brett, Peter Rush, Ani Adhikari, John Denero and David Wagner)
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

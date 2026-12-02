@@ -66,6 +66,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Pandas for Data Science" href="1_11_03_Pandas_Data_Science.html" />
+    <link rel="prev" title="More on Writing Your Own Classes - Principles of Object Oriented Programming" href="1_11_00d_More_on_Writing_Classes.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -166,8 +168,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -302,10 +302,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -504,8 +523,7 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-live-coding">Class live coding</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-2-practice-exercises">Test 2 - Practice Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-live-coding">Class Live Coding</a></li>
 </ul>
             </nav>
         </div>
@@ -519,6 +537,7 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="test-2-review">
 <h1>Test 2 - Review<a class="headerlink" href="#test-2-review" title="Link to this heading">#</a></h1>
+<p>This will be a live-coding review of the content from Test 2. Please code along with me.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Difference between list and NumPy array</span>
@@ -613,233 +632,128 @@
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># while loop</span>
-<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
-<span class="n">condition</span> <span class="o">=</span> <span class="kc">True</span>
-<span class="k">while</span> <span class="n">condition</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="s2">"Money!"</span><span class="p">)</span>
-    <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'Count = </span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">count</span> <span class="o">&gt;</span> <span class="mi">100</span><span class="p">:</span>
-        <span class="n">condition</span> <span class="o">=</span> <span class="kc">False</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Money!
-Count = 1
-Money!
-Count = 2
-Money!
-Count = 3
-Money!
-Count = 4
-Money!
-Count = 5
-Money!
-Count = 6
-Money!
-Count = 7
-Money!
-Count = 8
-Money!
-Count = 9
-Money!
-Count = 10
-Money!
-Count = 11
-Money!
-Count = 12
-Money!
-Count = 13
-Money!
-Count = 14
-Money!
-Count = 15
-Money!
-Count = 16
-Money!
-Count = 17
-Money!
-Count = 18
-Money!
-Count = 19
-Money!
-Count = 20
-Money!
-Count = 21
-Money!
-Count = 22
-Money!
-Count = 23
-Money!
-Count = 24
-Money!
-Count = 25
-Money!
-Count = 26
-Money!
-Count = 27
-Money!
-Count = 28
-Money!
-Count = 29
-Money!
-Count = 30
-Money!
-Count = 31
-Money!
-Count = 32
-Money!
-Count = 33
-Money!
-Count = 34
-Money!
-Count = 35
-Money!
-Count = 36
-Money!
-Count = 37
-Money!
-Count = 38
-Money!
-Count = 39
-Money!
-Count = 40
-Money!
-Count = 41
-Money!
-Count = 42
-Money!
-Count = 43
-Money!
-Count = 44
-Money!
-Count = 45
-Money!
-Count = 46
-Money!
-Count = 47
-Money!
-Count = 48
-Money!
-Count = 49
-Money!
-Count = 50
-Money!
-Count = 51
-Money!
-Count = 52
-Money!
-Count = 53
-Money!
-Count = 54
-Money!
-Count = 55
-Money!
-Count = 56
-Money!
-Count = 57
-Money!
-Count = 58
-Money!
-Count = 59
-Money!
-Count = 60
-Money!
-Count = 61
-Money!
-Count = 62
-Money!
-Count = 63
-Money!
-Count = 64
-Money!
-Count = 65
-Money!
-Count = 66
-Money!
-Count = 67
-Money!
-Count = 68
-Money!
-Count = 69
-Money!
-Count = 70
-Money!
-Count = 71
-Money!
-Count = 72
-Money!
-Count = 73
-Money!
-Count = 74
-Money!
-Count = 75
-Money!
-Count = 76
-Money!
-Count = 77
-Money!
-Count = 78
-Money!
-Count = 79
-Money!
-Count = 80
-Money!
-Count = 81
-Money!
-Count = 82
-Money!
-Count = 83
-Money!
-Count = 84
-Money!
-Count = 85
-Money!
-Count = 86
-Money!
-Count = 87
-Money!
-Count = 88
-Money!
-Count = 89
-Money!
-Count = 90
-Money!
-Count = 91
-Money!
-Count = 92
-Money!
-Count = 93
-Money!
-Count = 94
-Money!
-Count = 95
-Money!
-Count = 96
-Money!
-Count = 97
-Money!
-Count = 98
-Money!
-Count = 99
-Money!
-Count = 100
-Money!
-Count = 101
 </pre></div>
 </div>
 </div>
 </div>
 <section id="class-live-coding">
-<h2>Class live coding<a class="headerlink" href="#class-live-coding" title="Link to this heading">#</a></h2>
-<p>I will give you a coding task to do, based on some things we need to review from Test 2. These are things everyone should be able to do by the end of the course.</p>
+<h2>Class Live Coding<a class="headerlink" href="#class-live-coding" title="Link to this heading">#</a></h2>
+<p>I will give someone a coding task to do on my laptop, based on some things we need to review from Test 2. These are things everyone should be able to do by the end of the course.</p>
 <p>Rule 1: <strong>BE NICE</strong> AS PEOPLE LIVE CODE.</p>
 <p>Rule 2: If someone makes a mistake, the class can help them, but try to explain <em>why</em> something works/does not work.</p>
-</section>
-<section id="test-2-practice-exercises">
-<h2>Test 2 - Practice Exercises<a class="headerlink" href="#test-2-practice-exercises" title="Link to this heading">#</a></h2>
-<p>Click <a class="reference external" href="https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb">here 🚀</a> to launch the exercise.</p>
+<p>Everyone else should live code along with this person.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Your code here.</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make a list </span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make a numpy array</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># `for` loop (loop variable is a number from a list)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># `for` loop (loop variable is a string from a list)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># `for` loop (loop variable is a number from `np.arange()`)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># `for` loop (loop variable is a string in a NumPy array)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># defining functions (function is code we can use lots of times)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># simple functions which use numbers as input</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># simple functions which use strings as input</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function which takes an array as input</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function which takes an array as input (uses function or method)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function which takes an array as input (has a loop inside it)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function with conditional logic inside it</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># function with a for loop and conditional logic inside it</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># while loop</span>
+</pre></div>
+</div>
+</div>
+</div>
 <hr class="docutils" />
 <p><a class="reference internal" href="intro.html"><span class="std std-doc">🏡</span></a>.</p>
 </section>
@@ -875,6 +789,24 @@ Count = 101
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_11_00d_More_on_Writing_Classes.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">More on Writing Your Own Classes - Principles of Object Oriented Programming</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_11_03_Pandas_Data_Science.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Pandas for Data Science</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -893,8 +825,7 @@ Count = 101
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-live-coding">Class live coding</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#test-2-practice-exercises">Test 2 - Practice Exercises</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#class-live-coding">Class Live Coding</a></li>
 </ul>
   </nav></div>
 

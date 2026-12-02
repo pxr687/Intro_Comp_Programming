@@ -28,14 +28,24 @@ Traceback (most recent call last):
     raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
 nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
 ------------------
-make_capital('camera.jpg', 'dog.jpg')
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert a_to_3(test_array)[0] == 'D3ve', 'Hmmm, that is not working right...'
+assert a_to_3(test_array)[-1] == 'Ch3n', 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
 ------------------
 
 
 [31m---------------------------------------------------------------------------[39m
-[31mTypeError[39m                                 Traceback (most recent call last)
-[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 1[39m
-[32m----> [39m[32m1[39m make_capital([33m'camera.jpg'[39m, [33m'dog.jpg'[39m)
+[31mNameError[39m                                 Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 3[39m
+[32m      1[39m [38;5;66;03m# DO NOT CHANGE THIS CODE.[39;00m
+[32m      2[39m [38;5;66;03m# RUN THIS CELL TO MARK YOUR ANSWER.[39;00m
+[32m----> [39m[32m3[39m [38;5;28;01massert[39;00m a_to_3(test_array)[[32m0[39m] == [33m'D3ve'[39m, [33m'Hmmm, that is not working right...'[39m
+[32m      4[39m [38;5;28;01massert[39;00m a_to_3(test_array)[-[32m1[39m] == [33m'Ch3n'[39m, [33m'Hmmm, that is not working right...'[39m
+[32m      5[39m 
+[32m      6[39m jupyprint([33m'*Well done! That is correct!*'[39m)
 
-[31mTypeError[39m: make_capital() takes 1 positional argument but 2 were given
+[31mNameError[39m: name 'a_to_3' is not defined
 
