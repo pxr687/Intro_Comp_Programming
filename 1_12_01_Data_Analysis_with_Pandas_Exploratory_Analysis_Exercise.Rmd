@@ -1,0 +1,63 @@
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+## Data Analysis with Pandas - Exercise
+
+Here is your task - this is *exploratory* data analysis.
+
+Load this dataset, using Pandas: https://raw.githubusercontent.com/odsti/cfd-textbook/refs/heads/main/data/galton_combined.csv 
+
+It has these variables (information from [here](https://github.com/odsti/datasets/blob/regalton/galtons_heights/README.md)):
+
+"
+The `galton_combined.csv` data frame has 934 rows, with one row per child.
+The children belong to 205 unique families.  All heights are in inches.
+
+* `family`: family identifier, a string giving identifiers in Galton's
+  notebook.  These are string representations of numbers from `001` through
+  `204`. One family has identifier `136A`.
+* `father`: father's height in inches.
+* `mother`: mother's height in inches.
+* `midparentHeight`: Adjusted average of parents' heights, calculated from
+  formula `father + 1.08 * mother) / 2`.
+* `children`: number of children in this family.
+* `childNum`: identifying number of child within this family.  Boys listed
+  before girls, boys then girls listed in decreasing height order.
+* `gender`: gender of child, `"male"` or `"female"`.
+* `childHeight`: height of child in inches.
+"
+
+Do some [exploratory data analysis](https://www.ibm.com/think/topics/exploratory-data-analysis). Plot some of the data using `matplotlib`. Look at the relationships between the variables. Here are some questions to think about:
+
+- Are the mother and father's heights related?
+
+- Are taller parents more likely to have taller children?
+
+- Is a child's height related to their father's height?
+
+- Is a child's height related to their mother's height?
+
+- Is a child's height related to the midparent height?
+
+- Do children from families with taller parents tend to be taller?
+
+For every question you think about, think about what graph you could make that will help you to address the question.
+
+You could also look at how to use [Scipy Stats Pearson Correlation](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pearsonr.html) to calculate the correlation between variables.
+
+If you are feeling very brave, ask me about how to do a permutation test for this data, like the one we saw on the last page...
+
+```{python}
+# Your exploration here.
+```

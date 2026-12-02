@@ -302,10 +302,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -577,10 +596,10 @@ simulates a family of four children, and count the number of girls.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['BOY' 'BOY' 'GIRL' 'BOY']
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>['BOY' 'BOY' 'BOY' 'BOY']
 </pre></div>
 </div>
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(1)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(0)
 </pre></div>
 </div>
 </div>
@@ -596,7 +615,7 @@ simulates a family of four children, and count the number of girls.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([1., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([0., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
 </pre></div>
 </div>
 </div>
@@ -612,7 +631,7 @@ simulates a family of four children, and count the number of girls.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([2., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([3., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
 </pre></div>
 </div>
 </div>
@@ -629,7 +648,7 @@ simulates a family of four children, and count the number of girls.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([2., 4., 0., 0., 0., 0., 0., 0., 0., 0.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([3., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
 </pre></div>
 </div>
 </div>
@@ -656,7 +675,7 @@ better.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([3., 1., 0., 2., 1., 3., 3., 1., 2., 3.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([1., 2., 2., 2., 2., 4., 1., 0., 1., 2.])
 </pre></div>
 </div>
 </div>
@@ -684,7 +703,7 @@ better.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([ True, False, False, ..., False,  True,  True], shape=(10000,))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([False, False, False, ..., False,  True, False], shape=(10000,))
 </pre></div>
 </div>
 </div>
@@ -699,7 +718,7 @@ better.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(2508)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(2474)
 </pre></div>
 </div>
 </div>
@@ -714,7 +733,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2508)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2474)
 </pre></div>
 </div>
 </div>
@@ -728,7 +747,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(25.080000000000002)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(24.740000000000002)
 </pre></div>
 </div>
 </div>
@@ -763,7 +782,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2477)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2471)
 </pre></div>
 </div>
 </div>
@@ -794,7 +813,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/47d0e9f80591301e0ef5763202eed88728fd4e46503f580725f1ddfe71e773b1.png" src="_images/47d0e9f80591301e0ef5763202eed88728fd4e46503f580725f1ddfe71e773b1.png" />
+<img alt="_images/e4f7e6bc96b3ae2472f44d63fbcf1175d5abda0fffb116792822df7aa4f2e4cc.png" src="_images/e4f7e6bc96b3ae2472f44d63fbcf1175d5abda0fffb116792822df7aa4f2e4cc.png" />
 </div>
 </div>
 <p>Each bar on this histogram show us the <em>number</em> of families, in our simulation, who had a specific number of girls.</p>
@@ -814,7 +833,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/b49d1b9787334c1400ef467b698be1ffc1e896e1479564e682243e7a5b24b763.png" src="_images/b49d1b9787334c1400ef467b698be1ffc1e896e1479564e682243e7a5b24b763.png" />
+<img alt="_images/7b86f739c01d7663a72e6382e74a946fe502517b39ea28c8a32b5078bfb03612.png" src="_images/7b86f739c01d7663a72e6382e74a946fe502517b39ea28c8a32b5078bfb03612.png" />
 </div>
 </div>
 <p>Look at the y-axis height of the bar for 3 girls you can see it is around 0.25 (which means 25% probability).</p>
@@ -826,7 +845,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2477)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.2471)
 </pre></div>
 </div>
 </div>
@@ -839,7 +858,7 @@ the number of trials:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(24.77)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(24.709999999999997)
 </pre></div>
 </div>
 </div>

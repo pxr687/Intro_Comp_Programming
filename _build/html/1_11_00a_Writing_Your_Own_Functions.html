@@ -68,8 +68,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Scratchpad" href="scratchpad.html" />
-    <link rel="prev" title="Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html" />
+    <link rel="next" title="More on Writing Your Own Functions" href="1_11_00c_More_on_Writing_Functions.html" />
+    <link rel="prev" title="The Zen of Python - “Keep It Simple” and “Fail Fast”" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -304,10 +304,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
 <ul class="current nav bd-sidenav">
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -840,26 +859,26 @@ Thank you for your efforts.
 </div>
 </div>
 </div>
-<p>All of this works in the same way with number variables. You may know that Celsius and Farenheit are two different ways to measure temperature. We can convert temperature values in Celsius to temparature values in Farenheit using this formula:</p>
-<p><span class="math notranslate nohighlight">\( \text{farenheit} = (\text{celsius} × \frac{9}{5}) + 32  \)</span></p>
-<p>The cell below defines a function which will convert any value of Celsius to its Farenheit value:</p>
+<p>All of this works in the same way with number variables. You may know that Celsius and Fahrenheit are two different ways to measure temperature. We can convert temperature values in Celsius to temperature values in Fahrenheit using this formula:</p>
+<p><span class="math notranslate nohighlight">\( \text{fahrenheit} = (\text{celsius} × \frac{9}{5}) + 32  \)</span></p>
+<p>The cell below defines a function which will convert any value of Celsius to its Fahrenheit value:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_farenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
     
-    <span class="n">farenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
+    <span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
         
-    <span class="k">return</span> <span class="n">farenheit</span>
+    <span class="k">return</span> <span class="n">fahrenheit</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Zero degrees Celsius should be <a class="reference external" href="https://www.calculatorsoup.com/calculators/conversions/celsius-to-fahrenheit.php">32 degrees in Farenheit</a>.</p>
+<p>Zero degrees Celsius should be <a class="reference external" href="https://www.calculatorsoup.com/calculators/conversions/celsius-to-fahrenheit.php">32 degrees in Fahrenheit</a>.</p>
 <p>So we can test our function in the cell below:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Testing out the function.</span>
-<span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -870,14 +889,14 @@ Thank you for your efforts.
 </div>
 </div>
 <p>Great, so we know our function works!</p>
-<p>But the best thing about functions - the thing that lets us follow the “Don’t Repeat Yourself” principle - is that now we can reuse this function whenever we need to convert Celsius to Farenheit. We know it works, so why re-write it?</p>
+<p>But the best thing about functions - the thing that lets us follow the “Don’t Repeat Yourself” principle - is that now we can reuse this function whenever we need to convert Celsius to Fahrenheit. We know it works, so why re-write it?</p>
 <p>It will work with any value of Celsius:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="k">for</span> <span class="n">cel</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">21</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="n">cel</span><span class="p">))</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">cel</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -901,10 +920,10 @@ Thank you for your efforts.
 <section id="data-validation">
 <h2>Data Validation<a class="headerlink" href="#data-validation" title="Link to this heading">#</a></h2>
 <p>Often, we will want to check our function is getting the right <em>type</em> of data.</p>
-<p>For example, if we give a string to our <code class="docutils literal notranslate"><span class="pre">celsius_to_farenheit</span></code> function, we will get an error:</p>
+<p>For example, if we give a string to our <code class="docutils literal notranslate"><span class="pre">celsius_to_fahrenheit</span></code> function, we will get an error:</p>
 <div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -912,14 +931,14 @@ Thank you for your efforts.
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
 <span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">16</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
-<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
 
-<span class="nn">Cell In[13], line 3,</span> in <span class="ni">celsius_to_farenheit</span><span class="nt">(celsius)</span>
-<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_farenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+<span class="nn">Cell In[13], line 3,</span> in <span class="ni">celsius_to_fahrenheit</span><span class="nt">(celsius)</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
 <span class="g g-Whitespace">      </span><span class="mi">2</span> 
-<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="n">farenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
+<span class="ne">----&gt; </span><span class="mi">3</span>     <span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
 <span class="g g-Whitespace">      </span><span class="mi">4</span> 
-<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="k">return</span> <span class="n">farenheit</span>
+<span class="g g-Whitespace">      </span><span class="mi">5</span>     <span class="k">return</span> <span class="n">fahrenheit</span>
 
 <span class="ne">TypeError</span>: unsupported operand type(s) for /: 'str' and 'int'
 </pre></div>
@@ -928,11 +947,11 @@ Thank you for your efforts.
 </div>
 <p>But this error happens because of the rules of Python - we tried to divide a string!</p>
 <p>A (usually) better option is to write our own code to make sure our function gets what it needs, and to tell a user if they give the wrong input. E.g. we do this instead of waiting for Python to give an error.</p>
-<p>To code cell below adds some data validation to our <code class="docutils literal notranslate"><span class="pre">celsius_to_farenheit</span></code> function. “Data validation” just means “checking our data is the right type before we try to do anything with it”.</p>
+<p>To code cell below adds some data validation to our <code class="docutils literal notranslate"><span class="pre">celsius_to_fahrenheit</span></code> function. “Data validation” just means “checking our data is the right type before we try to do anything with it”.</p>
 <p>The comments explain how the validation works:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_farenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">celsius_to_fahrenheit</span><span class="p">(</span><span class="n">celsius</span><span class="p">):</span>
     
     <span class="c1"># Test if the input is a string and...</span>
     <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">celsius</span><span class="p">)</span> <span class="o">==</span> <span class="nb">str</span><span class="p">:</span>
@@ -944,8 +963,8 @@ Thank you for your efforts.
     <span class="k">elif</span> <span class="nb">type</span><span class="p">(</span><span class="n">celsius</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
         
         <span class="c1"># ...do the calculation.</span>
-        <span class="n">farenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
-        <span class="k">return</span> <span class="n">farenheit</span>
+        <span class="n">fahrenheit</span> <span class="o">=</span> <span class="p">(</span><span class="n">celsius</span> <span class="o">*</span> <span class="mi">9</span><span class="o">/</span><span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="mi">32</span>
+        <span class="k">return</span> <span class="n">fahrenheit</span>
 </pre></div>
 </div>
 </div>
@@ -953,7 +972,7 @@ Thank you for your efforts.
 <p>We can test our function still works as expected with number input:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -966,7 +985,7 @@ Thank you for your efforts.
 <p>But now we avoid the nasty error if it gets the wrong input (at least if the wrong input is a string!):</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_farenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">celsius_to_fahrenheit</span><span class="p">(</span><span class="s2">"HELLO!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1036,20 +1055,20 @@ Python to do this with any name we choose, whenever we want to.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html"
+       href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</p>
+        <p class="prev-next-title">The Zen of Python - “Keep It Simple” and “Fail Fast”</p>
       </div>
     </a>
     <a class="right-next"
-       href="scratchpad.html"
+       href="1_11_00c_More_on_Writing_Functions.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Scratchpad</p>
+        <p class="prev-next-title">More on Writing Your Own Functions</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

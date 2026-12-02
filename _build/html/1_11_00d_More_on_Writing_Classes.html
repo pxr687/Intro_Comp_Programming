@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>More on Writing Your Own Classes &#8212; Introduction to Computer Programming</title>
+    <title>More on Writing Your Own Classes - Principles of Object Oriented Programming &#8212; Introduction to Computer Programming</title>
   
   
   
@@ -66,6 +66,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Test 2 - Review" href="1_11_02d_Test_2_Review.html" />
+    <link rel="prev" title="Writing Your Own Classes and Methods (Object Oriented Programming Style)" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -166,8 +168,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -302,10 +302,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
-<ul class="nav bd-sidenav">
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -494,7 +513,7 @@
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>More on Writing Your Own Classes</h1>
+    <h1>More on Writing Your Own Classes - Principles of Object Oriented Programming</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -504,7 +523,14 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-classes">Exercise - More Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">Inheritance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polymorphism">Polymorphism</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstraction">Abstraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encapsulation">Encapsulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getters-and-setters">Getters and Setters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
             </nav>
         </div>
@@ -516,16 +542,480 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section class="tex2jax_ignore mathjax_ignore" id="more-on-writing-your-own-classes">
-<h1>More on Writing Your Own Classes<a class="headerlink" href="#more-on-writing-your-own-classes" title="Link to this heading">#</a></h1>
-<p>&#64;</p>
-<p>Inheritance</p>
-<p>Abstraction</p>
-<p>Encapsulation</p>
-<p>Polymorphism</p>
-<section id="exercise-more-classes">
-<h2>Exercise - More Classes<a class="headerlink" href="#exercise-more-classes" title="Link to this heading">#</a></h2>
-<p>Click <a class="reference external" href="https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb">here 🚀</a> to launch the exercise.</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="more-on-writing-your-own-classes-principles-of-object-oriented-programming">
+<h1>More on Writing Your Own Classes - Principles of Object Oriented Programming<a class="headerlink" href="#more-on-writing-your-own-classes-principles-of-object-oriented-programming" title="Link to this heading">#</a></h1>
+<p>This page will look at <a class="reference external" href="https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7">“the four pillars of Object Oriented Programming”</a>.</p>
+<p>These are some important features which make Object Oriented Programming different from Procedural Programming.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Procedural Programming</p></th>
+<th class="head"><p>Object-Oriented Programming</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Code organized around <em>functions</em></p></td>
+<td><p>Code organized around <em>classes</em> and <em>objects</em></p></td>
+</tr>
+<tr class="row-odd"><td><p>Focus on step-by-step procedures</p></td>
+<td><p>Focus on objects, their attributes, data and interaction</p></td>
+</tr>
+<tr class="row-even"><td><p>Functions work <em>on</em> data</p></td>
+<td><p><em>Data and methods</em> are part of a class</p></td>
+</tr>
+<tr class="row-odd"><td><p>Code is reused by functions, sometimes used inside other functions</p></td>
+<td><p>Code is reused by <em>inheritance</em></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="inheritance">
+<h2>Inheritance<a class="headerlink" href="#inheritance" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>“Inheritance enables the creation of hierarchical relationships between classes, allowing a subclass to inherit attributes and methods from a parent class. This promotes code reuse and reduces duplication.” (Quoted from <a class="reference external" href="https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python">Real Python</a>).</p>
+</div></blockquote>
+<p>We already saw this on the last page about classes.</p>
+<p>Essentially we can make classes that are like the <em>children</em> of other classes. These child classes get the methods and attributes from their parent class.</p>
+<p>Let’s make a parent class, with one method attached to it (this method will be called <code class="docutils literal notranslate"><span class="pre">meme</span></code>):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Parent</span><span class="p">():</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">meme</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'67!!!!!'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>We don’t need to use the name <code class="docutils literal notranslate"><span class="pre">Parent()</span></code> here, I’ve just chosen to show that it is a parent class, we could use any name we want.</p>
+<p>Remember that a class is a <em>general category of object</em>. When we make a <em>specific</em> object, we say this is an <em>instance</em> of the class:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">instance</span> <span class="o">=</span> <span class="n">Parent</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Obviously, we can use the method with the instance of this class:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">instance</span><span class="o">.</span><span class="n">meme</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>67!!!!!
+</pre></div>
+</div>
+</div>
+</div>
+<p>The cell below makes a <em>child</em> class from this parent class. We do this in the first line of the class definition, by putting the Parent class in between the brackets. We will also definite a method for this child class (this method will just print a random letter from A to D):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Child</span><span class="p">(</span><span class="n">Parent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">random_letter</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Notice that there is only one method defined within this child class.</p>
+<p>Here is an instance of the child class, and it’s method:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">child_instance</span> <span class="o">=</span> <span class="n">Child</span><span class="p">()</span>
+
+<span class="n">child_instance</span><span class="o">.</span><span class="n">random_letter</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>D
+</pre></div>
+</div>
+</div>
+</div>
+<p>However, because this is a child class, it gets the methods from it’s parent class. As a result we can use the <code class="docutils literal notranslate"><span class="pre">meme</span></code> method from the parent class, but used from the child class:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">child_instance</span><span class="o">.</span><span class="n">meme</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>67!!!!!
+</pre></div>
+</div>
+</div>
+</div>
+<p>This lets us follow <a class="reference external" href="https://pxr687.github.io/Intro_Comp_Programming/1_10_10_Zen_of_Python.html">The Zen of Python</a> and write as little code as possible.</p>
+</section>
+<section id="polymorphism">
+<h2>Polymorphism<a class="headerlink" href="#polymorphism" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>“Polymorphism allows you to treat objects of different types as instances of the same base type, as long as they implement a common interface or behavior.” Quoted from <a class="reference external" href="https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python">Real Python</a>).</p>
+</div></blockquote>
+<p>This is simpler than it sounds. Essentially, we can use the same <em>method name</em> to do different things with different classes.</p>
+<p>For instance, here is a class with a method called <code class="docutils literal notranslate"><span class="pre">.show_output()</span></code> for making a random number:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Random_number</span><span class="p">():</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_number</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>4
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here is a class with a method also called <code class="docutils literal notranslate"><span class="pre">.show_output()</span></code>, for making a random letter:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Random_letter</span><span class="p">():</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_letter</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>A
+</pre></div>
+</div>
+</div>
+</div>
+<p><em>Polymorphism</em> just refers to the idea that we can use <em>the same method name to do different things</em> when we use it with different classes. E.g. below we use <code class="docutils literal notranslate"><span class="pre">.show_output()</span></code> method to do two different things, depending on which class it is used with:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">obj</span> <span class="ow">in</span> <span class="p">[</span><span class="n">Random_number</span><span class="p">,</span> <span class="n">Random_letter</span><span class="p">]:</span>
+    <span class="n">obj</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>1
+D
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="abstraction">
+<h2>Abstraction<a class="headerlink" href="#abstraction" title="Link to this heading">#</a></h2>
+<p>This one sounds more complex than it is!:</p>
+<blockquote>
+<div><p>“Abstraction focuses on hiding implementation details and exposing only the essential functionality of an object. By enforcing a consistent interface, abstraction simplifies interactions with objects, allowing developers to focus on what an object does rather than how it achieves its functionality.” Quoted from <a class="reference external" href="https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python">Real Python</a>).</p>
+</div></blockquote>
+<p>Basically, all this means is that we <em>force</em> child classes to have a specific method defined. This helps our code stay organized.</p>
+<p>To use abstraction we must import the <code class="docutils literal notranslate"><span class="pre">abc</span></code> package - <code class="docutils literal notranslate"><span class="pre">abc</span></code> means “abstract bass class”. We also import the <code class="docutils literal notranslate"><span class="pre">ABC</span></code> class. The comments explain what is happening:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+<span class="c1"># Make an abstract class.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Random_Parent</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    
+    <span class="c1"># This is the method that we will FORCE child classes to have.</span>
+    <span class="nd">@abstractmethod</span>  <span class="c1"># &lt;----- This is called a "decorator". We imported it from the `abc` package above.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">pass</span>             <span class="c1"># &lt;--------- We use the `pass` keyword so that the method doesn't do anything in the parent class.</span>
+
+    
+<span class="c1"># Make some child classes.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Random_number</span><span class="p">(</span><span class="n">Random_Parent</span><span class="p">):</span> <span class="c1"># &lt;-------"Random_Parent" in the brackets here is what makes this a child class of the </span>
+                                    <span class="c1"># general abstract class.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Random_letter</span><span class="p">(</span><span class="n">Random_Parent</span><span class="p">):</span> <span class="c1"># &lt;-------"Random_Parent" in the brackets here is what makes this a child class of the </span>
+                                    <span class="c1"># general abstract class.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">'A'</span><span class="p">,</span> <span class="s1">'B'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">,</span> <span class="s1">'D'</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>When we test out the child classes, they work as expected:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_number</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+<span class="n">Random_letter</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>7
+B
+</pre></div>
+</div>
+</div>
+</div>
+<p>So what does the abstract class do? We can’t use the method from the parent class itself, so what is the point of the abstract class?!:</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_Parent</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">14</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">Random_Parent</span><span class="p">()</span><span class="o">.</span><span class="n">show_output</span><span class="p">()</span>
+
+<span class="ne">TypeError</span>: Can't instantiate abstract class Random_Parent without an implementation for abstract method 'show_output'
+</pre></div>
+</div>
+</div>
+</div>
+<p>Well, it’s main purpose is to FORCE <em>new</em> child classes that we make to have the method that we put under the <code class="docutils literal notranslate"><span class="pre">&#64;abstractmethod</span></code> decorator.</p>
+<p>Let’s see what happens if we make a new child class <em>without</em> a <code class="docutils literal notranslate"><span class="pre">show_output()</span></code> method:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Random_message</span><span class="p">(</span><span class="n">Random_Parent</span><span class="p">):</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">another_method</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'WOAH!'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now we get the same error for this child class:</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_message</span><span class="p">()</span><span class="o">.</span><span class="n">another_method</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">16</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">Random_message</span><span class="p">()</span><span class="o">.</span><span class="n">another_method</span><span class="p">()</span>
+
+<span class="ne">TypeError</span>: Can't instantiate abstract class Random_message without an implementation for abstract method 'show_output'
+</pre></div>
+</div>
+</div>
+</div>
+<p>This means we <em>have</em> to define the method, for <em>every</em> child class:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Random_message</span><span class="p">(</span><span class="n">Random_Parent</span><span class="p">):</span>
+    
+    <span class="k">def</span><span class="w"> </span><span class="nf">show_output</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'NOW IT WORKS!'</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">another_method</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s1">'WOAH!'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Random_message</span><span class="p">()</span><span class="o">.</span><span class="n">another_method</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>WOAH!
+</pre></div>
+</div>
+</div>
+</div>
+<p>The purpose of this is that it forces us to organize code with essential elements. Abstraction creates rules for what methods must exist in child classes. Child classes define how those methods work, and they can work in different ways for different child classes, as we saw with the Polymorphism principle.</p>
+</section>
+<section id="encapsulation">
+<h2>Encapsulation<a class="headerlink" href="#encapsulation" title="Link to this heading">#</a></h2>
+<blockquote>
+<div><p>“Encapsulation allows you to bundle data (attributes) and behaviors (methods) within a class to create a cohesive unit. By defining methods to control access to attributes and its modification, encapsulation helps maintain data integrity and promotes modular, secure code.” Quoted from <a class="reference external" href="https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python">Real Python</a>).</p>
+</div></blockquote>
+<p>Sounds fancy right? All this means is that we have different options for making class data publci (visible to a user) or hidden (not visible to a user).</p>
+<p>Here we make a class with a public <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">person_with_public_name</span><span class="p">():</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s1">'Pete'</span>
+    
+    
+<span class="n">person_with_public_name</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'Pete'
+</pre></div>
+</div>
+</div>
+</div>
+<p>Here we make a class with a <em>hidden</em> <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute. We do this by putting two underscores (<code class="docutils literal notranslate"><span class="pre">__</span></code>) in front of it.</p>
+<p>Notice that the <code class="docutils literal notranslate"><span class="pre">__name</span></code> attribute exists inside the class, but we cannot access it:</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">person_with_hidden_name</span><span class="p">():</span>
+    <span class="n">__name</span> <span class="o">=</span> <span class="s1">'Pete'</span>
+    
+<span class="n">person_with_hidden_name</span><span class="p">()</span><span class="o">.</span><span class="n">__name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AttributeError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">20</span><span class="p">],</span> <span class="n">line</span> <span class="mi">4</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="k">class</span><span class="w"> </span><span class="nc">person_with_hidden_name</span><span class="p">():</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span>     <span class="n">__name</span> <span class="o">=</span> <span class="s1">'Pete'</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> 
+<span class="ne">----&gt; </span><span class="mi">4</span> <span class="n">person_with_hidden_name</span><span class="p">()</span><span class="o">.</span><span class="n">__name</span>
+
+<span class="ne">AttributeError</span>: 'person_with_hidden_name' object has no attribute '__name'
+</pre></div>
+</div>
+</div>
+</div>
+<p>We can, however, write a special method that <em>will</em> let us view the hidden attribute (the comments explain how this works):</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">person_with_hidden_name_WITH_PASSWORD</span><span class="p">():</span>
+    
+    <span class="c1"># Make the hidden attribute.</span>
+    <span class="n">__name</span> <span class="o">=</span> <span class="s1">'Pete'</span>
+    
+    <span class="c1"># Make a method where we can see the access the hidden attribute, with a password.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">enter_password</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">password</span><span class="p">):</span>
+        
+        <span class="k">if</span> <span class="n">password</span> <span class="o">==</span> <span class="s2">"OKOKOK111"</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">__name</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s1">'Wrong password!'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>If we try to view the attribute <em>without</em> using the method, we still get an error:</p>
+<div class="cell tag_raises-exception docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">person_with_hidden_name_WITH_PASSWORD</span><span class="o">.</span><span class="n">__name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">AttributeError</span><span class="g g-Whitespace">                            </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">22</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">person_with_hidden_name_WITH_PASSWORD</span><span class="o">.</span><span class="n">__name</span>
+
+<span class="ne">AttributeError</span>: type object 'person_with_hidden_name_WITH_PASSWORD' has no attribute '__name'
+</pre></div>
+</div>
+</div>
+</div>
+<p>But we can access it via the method:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">person_with_hidden_name_WITH_PASSWORD</span><span class="p">()</span><span class="o">.</span><span class="n">enter_password</span><span class="p">(</span><span class="s2">"OKOKOK111"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Pete
+</pre></div>
+</div>
+</div>
+</div>
+<p>…unless we get the password wrong, of course:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">person_with_hidden_name_WITH_PASSWORD</span><span class="p">()</span><span class="o">.</span><span class="n">enter_password</span><span class="p">(</span><span class="s2">"OKOKOK11"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Wrong password!
+</pre></div>
+</div>
+</div>
+</div>
+<p>The main benefit of this is that it lets us <strong>protect class data from unwanted or accidental change</strong>.</p>
+<section id="getters-and-setters">
+<h3>Getters and Setters<a class="headerlink" href="#getters-and-setters" title="Link to this heading">#</a></h3>
+<p>Even if attributes are hidden (e.g. <em>encapsulated</em>), as we have seen they can still be accessed and modified. The name for methods that do this are:</p>
+<ul class="simple">
+<li><p>accessor (or getter) : shows a hidden attribute</p></li>
+<li><p>mutator (or setter) : changes a hidden attribute</p></li>
+</ul>
+<p>Video games are a good way to think about OOP. Think about a video game character. The character has some health points.</p>
+<p>We may want this to be encapsulated (we might want to show the <em>player’s</em> health, but maybe not the health of other characters).</p>
+<p>So, we want it to be a hidden attribute.</p>
+<p>Look at the class definition below. It has an <em>accessor</em> method, for <em>showing</em> the health (to the developer). It also has a <em>mutator</em> method, for <em>changing</em> the health. Read the comments carefully:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Character</span><span class="p">():</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">health_points</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__health_points</span> <span class="o">=</span> <span class="n">health_points</span>  <span class="c1"># Double underscore HIDES this attribute (e.g. makes it private)</span>
+
+    <span class="c1"># Accesso - this *shows* the health points.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_health</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__health_points</span>
+
+    <span class="c1"># Mutator - this *changes* the health points.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_health</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__health_points</span> <span class="o">=</span> <span class="n">amount</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make an instance of the class.</span>
+<span class="n">enemy_1</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+
+<span class="c1"># Use the accessor method.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">enemy_1</span><span class="o">.</span><span class="n">get_health</span><span class="p">())</span>
+
+<span class="c1"># Use the mutator method to change the health points.</span>
+<span class="n">enemy_1</span><span class="o">.</span><span class="n">set_health</span><span class="p">(</span><span class="mi">250</span><span class="p">)</span>
+
+<span class="c1"># Show the updated health points.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">enemy_1</span><span class="o">.</span><span class="n">get_health</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>100
+250
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
+<p>Please read the excellent article here: <a class="reference external" href="https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7">https://medium.com/codex/object-oriented-principles-explained-2d1d4bdd3be7</a></p>
+<p>And also the excellent Real Python guide: <a class="reference external" href="https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python">https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python</a></p>
 <hr class="docutils" />
 <p><a class="reference internal" href="intro.html"><span class="std std-doc">🏡</span></a>.</p>
 </section>
@@ -561,6 +1051,24 @@
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Writing Your Own Classes and Methods (Object Oriented Programming Style)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_11_02d_Test_2_Review.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Test 2 - Review</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -579,7 +1087,14 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-classes">Exercise - More Classes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#inheritance">Inheritance</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#polymorphism">Polymorphism</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#abstraction">Abstraction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#encapsulation">Encapsulation</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#getters-and-setters">Getters and Setters</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>
 

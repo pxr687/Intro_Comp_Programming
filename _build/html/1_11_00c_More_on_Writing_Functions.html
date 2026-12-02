@@ -66,6 +66,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Writing Your Own Classes and Methods (Object Oriented Programming Style)" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html" />
+    <link rel="prev" title="Writing Your Own Functions (Procedural Programming Style)" href="1_11_00a_Writing_Your_Own_Functions.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -166,8 +168,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -302,10 +302,29 @@
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Principles of Software Development</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_10_10_Dont_Repeat_Yourself_Procedural_OOP.html">Don’t Repeat Yourself - Procedural Programming vs Object Oriented Programming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles.html">The Zen of Python - “Keep It Simple” and “Fail Fast”</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Functions &amp; Classes</span></p>
-<ul class="nav bd-sidenav">
+<ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">More on Writing Your Own Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -504,7 +523,10 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-functions-array-methods-string-methods-loops-and-logic-inside-functions">Exercise - More Functions (array methods, string methods, loops and logic inside functions)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#function-docstrings">Function docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#positional-arguments">Positional Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#named-arguments">Named Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-functions">Exercise - More Functions</a></li>
 </ul>
             </nav>
         </div>
@@ -518,10 +540,11 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="more-on-writing-your-own-functions">
 <h1>More on Writing Your Own Functions<a class="headerlink" href="#more-on-writing-your-own-functions" title="Link to this heading">#</a></h1>
-<ul class="simple">
-<li><p>positional vs named arguments</p></li>
-<li><p>docstrings</p></li>
-</ul>
+<p>On this page we will look in more depth at different ways of writing your own functions.</p>
+<p>Remember, writing functions is the core of <em>procedural programming</em>. It is easiest to think of a function just as code that we can use lots of times, without needing to write all of the code again.</p>
+<section id="function-docstrings">
+<h2>Function docstrings<a class="headerlink" href="#function-docstrings" title="Link to this heading">#</a></h2>
+<p>Here is is a function to change a filename into capital letters.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_capital</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
@@ -533,7 +556,8 @@
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Test out the function.</span>
+<span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -543,7 +567,55 @@
 </div>
 </div>
 </div>
+<p>If I put a string literal as the first line in the body of the function (the indented part), this is the <em>docstring</em>. It gives information to the user about what the function does:</p>
 <div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_capital</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+    <span class="s2">"Make a filename all capital letters."</span>
+    <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">filename</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>The function still works the same:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Test out the function.</span>
+<span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'CAMERA.JPG'
+</pre></div>
+</div>
+</div>
+</div>
+<p>…but now when we press <code class="docutils literal notranslate"><span class="pre">Shift</span> <span class="pre">+</span> <span class="pre">Tab</span></code> it will show us the information:</p>
+<p><img alt="" src="https://raw.githubusercontent.com/pxr687/Intro_Comp_Programming/refs/heads/main/images/docstring.png" /></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Try out viewing the docstring.</span>
+<span class="n">make_capital</span><span class="p">(</span><span class="s2">"image.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'IMAGE.PNG'
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="positional-arguments">
+<h2>Positional Arguments<a class="headerlink" href="#positional-arguments" title="Link to this heading">#</a></h2>
+<p>Look at the first line of the function definition (the <em>function header</em>):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_capital</span><span class="p">(</span><span class="n">filename</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>The input/argument <code class="docutils literal notranslate"><span class="pre">filename</span></code> is the only input the function can use. If we give it more than one argument, it will make errors:</p>
+<div class="cell tag_raises-exception docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">,</span> <span class="s1">'dog.jpg'</span><span class="p">)</span>
 </pre></div>
@@ -552,7 +624,7 @@
 <div class="cell_output docutils container">
 <div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
 <span class="ne">TypeError</span><span class="g g-Whitespace">                                 </span>Traceback (most recent call last)
-<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">6</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
 <span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">,</span> <span class="s1">'dog.jpg'</span><span class="p">)</span>
 
 <span class="ne">TypeError</span>: make_capital() takes 1 positional argument but 2 were given
@@ -560,41 +632,63 @@
 </div>
 </div>
 </div>
+<p>Read the text of the error message carefully:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">()</span> <span class="n">takes</span> <span class="mi">1</span> <span class="n">positional</span> <span class="n">argument</span> <span class="n">but</span> <span class="mi">2</span> <span class="n">were</span> <span class="n">given</span>
+</pre></div>
+</div>
+<p>This means that we have given the argument to the function <em>positionally</em>.</p>
+<p>Let’s re-write it with two arguments to show what this means. We will add a <code class="docutils literal notranslate"><span class="pre">random_message</span></code> argument:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_capital_with_named_arguments</span><span class="p">(</span><span class="n">filename</span> <span class="o">=</span> <span class="s2">"file.jpg"</span><span class="p">):</span>
-    
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">make_capital</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">random_message</span><span class="p">):</span>
+    <span class="s2">"Make a filename all capital letters."</span>
     <span class="n">filename</span> <span class="o">=</span> <span class="n">filename</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
-    
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"This is a random message:"</span><span class="p">,</span> <span class="n">random_message</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">filename</span>
 </pre></div>
 </div>
 </div>
 </div>
+<p>The <em>first</em> input to the function will be used by the function body as <code class="docutils literal notranslate"><span class="pre">filename</span></code>.</p>
+<p>The <em>second</em> input will be used as the random message:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="n">filename</span> <span class="o">=</span> <span class="s1">'camera.jpg'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="s2">"picture.jpg"</span><span class="p">,</span> <span class="s2">"hello!"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'CAMERA.JPG'
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>This is a random message: hello!
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'PICTURE.JPG'
 </pre></div>
 </div>
 </div>
 </div>
+<p><strong>Important</strong>: it is not the content of the input that matters here, it is the <em>position</em>.</p>
+<p>E.g. if we <em>reverse</em> the inputs:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="s1">'camera.jpg'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">make_capital</span><span class="p">(</span><span class="s2">"hello!"</span><span class="p">,</span> <span class="s2">"picture.jpg"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'CAMERA.JPG'
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>This is a random message: picture.jpg
+</pre></div>
+</div>
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'HELLO!'
 </pre></div>
 </div>
 </div>
 </div>
+<p>When we write functions, using <em>positional arguments</em> means the <em>position</em> or <em>order</em> of the inputs is what gives them their meaning.</p>
+</section>
+<section id="named-arguments">
+<h2>Named Arguments<a class="headerlink" href="#named-arguments" title="Link to this heading">#</a></h2>
+<p>Another option is to use <em>named arguments</em>. This means that, instead of position, the meaning of an argument is given by a name.</p>
+<p>Here is a simple function to do subtraction, using only <em>positional</em> arguments:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subtract_a_from_b</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
@@ -604,27 +698,7 @@
 </div>
 </div>
 </div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subtract_a_from_b</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>-2
-</pre></div>
-</div>
-</div>
-</div>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subtract_a_from_b_named_arguments</span><span class="p">(</span><span class="n">a</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
-    
-    <span class="k">return</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span>
-</pre></div>
-</div>
-</div>
-</div>
+<p>As we saw above, the order of the arguments is what gives them their meaning here:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subtract_a_from_b</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
@@ -649,6 +723,18 @@
 </div>
 </div>
 </div>
+<p>Here is the function re-written to use <em>named arguments</em>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">subtract_a_from_b_named_arguments</span><span class="p">(</span><span class="n">a</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span><span class="p">):</span>
+    
+    <span class="k">return</span> <span class="n">b</span> <span class="o">-</span> <span class="n">a</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>Now, we can control what happens using the names of the arguments.</p>
+<p>So, now position does not matter, only the names matter:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">subtract_a_from_b</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">b</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
@@ -673,9 +759,10 @@
 </div>
 </div>
 </div>
-<section id="exercise-more-functions-array-methods-string-methods-loops-and-logic-inside-functions">
-<h2>Exercise - More Functions (array methods, string methods, loops and logic inside functions)<a class="headerlink" href="#exercise-more-functions-array-methods-string-methods-loops-and-logic-inside-functions" title="Link to this heading">#</a></h2>
-<p>Click <a class="reference external" href="https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb">here 🚀</a> to launch the exercise.</p>
+</section>
+<section id="exercise-more-functions">
+<h2>Exercise - More Functions<a class="headerlink" href="#exercise-more-functions" title="Link to this heading">#</a></h2>
+<p>Click <a class="reference external" href="https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6a_more_writing_functions.ipynb">here 🚀</a> to launch the exercise.</p>
 <hr class="docutils" />
 <p><a class="reference internal" href="intro.html"><span class="std std-doc">🏡</span></a>.</p>
 </section>
@@ -711,6 +798,24 @@
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_11_00a_Writing_Your_Own_Functions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Writing Your Own Functions (Procedural Programming Style)</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Writing Your Own Classes and Methods (Object Oriented Programming Style)</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
@@ -729,7 +834,10 @@
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-functions-array-methods-string-methods-loops-and-logic-inside-functions">Exercise - More Functions (array methods, string methods, loops and logic inside functions)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#function-docstrings">Function docstrings</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#positional-arguments">Positional Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#named-arguments">Named Arguments</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exercise-more-functions">Exercise - More Functions</a></li>
 </ul>
   </nav></div>
 

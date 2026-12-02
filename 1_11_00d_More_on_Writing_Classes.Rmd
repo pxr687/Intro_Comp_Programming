@@ -324,11 +324,6 @@ Please read the excellent article here: https://medium.com/codex/object-oriented
 And also the excellent Real Python guide: https://realpython.com/python3-object-oriented-programming/#what-is-object-oriented-programming-in-python
 
 
-## Exercise - More Classes
-
-Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6c_more_making_classes.ipynb) to launch the exercise.
-
-
 ----------------------------------------------------------
 
 [🏡](intro.md).

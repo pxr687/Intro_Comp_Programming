@@ -72,13 +72,15 @@ This will be a live-coding review of the content from Test 2. Please code along 
 # while loop
 ```
 
-## Class live coding
+## Class Live Coding
 
-I will give you a coding task to do, based on some things we need to review from Test 2. These are things everyone should be able to do by the end of the course.
+I will give someone a coding task to do on my laptop, based on some things we need to review from Test 2. These are things everyone should be able to do by the end of the course.
 
 Rule 1: **BE NICE** AS PEOPLE LIVE CODE. 
 
 Rule 2: If someone makes a mistake, the class can help them, but try to explain *why* something works/does not work.
+
+Everyone else should live code along with this person.
 
 ```{python}
 # Your code here.
@@ -143,11 +145,6 @@ Rule 2: If someone makes a mistake, the class can help them, but try to explain 
 ```{python}
 # while loop
 ```
-
-## Test 2 - Practice Exercises
-
-Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb) to launch the exercise.
-
 
 ----------------------------------------------------------
 
