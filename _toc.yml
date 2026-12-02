@@ -86,7 +86,7 @@ parts:
   - caption: Principles of Software Development
     chapters:
     - file: 1_10_10_Dont_Repeat_Yourself_Procedural_OOP
-    # - file: 1_10_10_Zen_of_Python
+    # - file: 1_10_10_Zen_of_Python_the_KISS_and_Fail_Fast_Principles
 
   - caption: Functions & Classes
     chapters:

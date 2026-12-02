@@ -80,6 +80,61 @@ We can get a numerical summary of different statistics using `.describe()`:
 df['Population'].describe()
 ```
 
+## Boolean Indexing
+
+Just like with NumPy arrays, we can use the power of comparison operators and Booleans to filter our data, to just get the data we want out of the whole Data Frame.
+
+For instance, we can make a *Boolean Series* like this:
+
+```{python}
+df['Entity'] == 'Afghanistan'
+```
+
+This Series has the same number of elements as `df['Entity']` and is `True` only for the rows which have data about Afghanistan.
+
+We can use this to filter the whole Data Frame to get just the Afghanistan data:
+
+```{python}
+# Save the Boolean Series as its own variable.
+afghan_boolean_series = df['Entity'] == 'Afghanistan'
+
+# Use Boolean indexing.
+df[afghan_boolean_series]
+```
+
+We will look more at data visualisation in a moment, but this kind of filtering lets us do things like plot the data for one country, for instance:
+
+```{python}
+df[afghan_boolean_series].plot(x='Year',
+                               y='Population',
+                               kind='scatter');
+```
+
+Hmmmm, that's weird, we have some *negative* values for year...this is because they are years *before* year [1 BCE](https://en.wikipedia.org/wiki/1st_century_BC).
+
+Let's use the `.unique()` method to investigate this (this shows us all of the, well, *unique* data values in a Series):
+
+```{python}
+df[afghan_boolean_series]['Year'].unique()
+```
+
+We can use some more Boolean indexing to *remove* this negative values, to show only years *after* 1 BCE:
+
+```{python}
+df = df[df['Year'] > 0]
+
+df
+```
+
+```{python}
+# Save the Boolean Series as its own variable.
+afghan_boolean_series = df['Entity'] == 'Afghanistan'
+
+df[afghan_boolean_series].plot(x='Year', 
+                               y='Population',
+                               kind='scatter');
+```
+
 We will look more at Data Frames after going through some ways to visualise data, on the next page...
 
 

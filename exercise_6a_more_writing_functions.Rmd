@@ -1,0 +1,340 @@
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+# Exercise - More Function Writing
+
+If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_11_00c_More_on_Writing_Functions.html)_ for this exercise.
+
+## Instructions
+
+**IMPORTANT**: If you see a comment which says `# DO NOT CHANGE THIS CODE` then **DO NOT CHANGE THAT CODE**. You will probably break the exercise if you do...
+
+**First, run the code cell below**. Click on the cell, then press `Shift + Enter`:
+
+```{python}
+# RUN THIS CELL - DO NOT CHANGE THE CODE.
+import numpy as np
+from jupyprint import jupyprint
+```
+
+**ALSO IMPORTANT**: in **ALL** exercises, and **ALL** assignments/tests/exams. You **MUST** use the right variable names in your answers.
+
+If the question says "make a variable called `answer_1`" you **MUST** call you variable `answer_1` or you will **NOT** get a mark.
+
+If the question says "make a variable called `me_and_my_cat`" you **MUST** call you variable `me_and_my_cat` or you will **NOT** get a mark.
+
+### Downloading your work
+
+*Binder will NOT save your work*. If you are working on Binder, when you finish all of the questions, you can download your work as an `.ipynb` file, by clicking the button shown below:
+
+![](https://raw.githubusercontent.com/pxr687/Intro_Comp_Programming/refs/heads/main/images/download_your_work.png)
+
+When you download your work, you can view it by uploading the file here: https://code-format.com/ipynb-viewer
+
+Later in the course we will install Python on your own laptop...
+
+
+## Question 1
+
+Here is a NumPy array to test a function with:
+
+```{python}
+# DO NOT CHANGE THIS CODE, JUST RUN IT.
+test_array = np.array(['Dave', 'Bill', 'Andrea', 'Chan'])
+```
+
+Write a function called `a_to_3` which takes one positional argument, an array of strings. 
+
+It should return the array it is given, but where every letter `a` is replaced with the number `3`. 
+
+So, `"Dave"` should become `"D3ve"` and so on.
+
+There are a few ways you can do this, one is with a `for` loop and string methods.
+
+You can also check out this link to see the NumPy string methods: https://numpy.org/doc/1.25/reference/routines.char.html
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert a_to_3(test_array)[0] == 'D3ve', 'Hmmm, that is not working right...'
+assert a_to_3(test_array)[-1] == 'Ch3n', 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 2
+
+Here is another NumPy array to test a function with:
+
+```{python}
+# DO NOT CHANGE THIS CODE, JUST RUN IT.
+test_array_2 = np.array([10, 22, 77, 374])
+```
+
+Write a function called `as_string` which converts the data in `test_array_2` to the `str` data type.
+
+This function should take one positional argument, the array input.
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert all(as_string(test_array_2) == np.array(["10", "22", "77", "374"])), 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 3
+
+Write a function called `negative_multiply`.
+
+It should take two *named* arguments: `number_1` and `number_2`.
+
+It should return `number_1` multiplied by *negative* `number_2`.
+
+So if `number_1` is 10 and `number_2` is 20, it should return the result of 10 * -20.
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert negative_multiply(number_2 = 2, number_1 = 1) == -2,'Hmmm, that is not working right...'
+assert negative_multiply(number_1 = 2, number_2 = 15) == - 30, 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 4
+
+Write a function called `two_power_multiply`.
+
+It should take one *positional* argument, `power`, this should be a number.
+
+It should take two *named* arguments: `number_1` and `number_2`.
+
+It should return `number_1` to the power of `power`, multiplied by `number_2` to the power of `power`.
+
+So if `power` is 2, `number_1` is 10 and `number_2` is 20, then it should return 10 to the power of 2 multiplied by 20 to the power of 2.
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert two_power_multiply(2, number_1 = 10, number_2 = 20) == 40000,'Hmmm, that is not working right...'
+assert two_power_multiply(3, number_1 = 10, number_2 = 20) == 8000000, 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 5
+
+Write a function called `conditional_multiply`.
+
+It should take one *positional* argument, `number`, this should be a number.
+
+It should take two *named* arguments: `multiply_by` and `square`.
+
+`multiply_by` should be a number, and `square` should be a **Boolean**.
+
+If `square` is `True`, the function should return `number` squared, multiplied by `multiply_by`.
+
+If `square` is `False`, the function should return `number` multiplied by `multiply_by`, without squaring it.
+
+So if `number` is 5, `multiply_by` is 3 and `square` is `True`, then it should return 25 multiplied by 3, which is 75.
+
+If `square` is `False`, it should return 5 multiplied by 3, which is 15.
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert conditional_multiply(5, multiply_by=3, square=True) == 75,'Hmmm, that is not working right...'
+assert conditional_multiply(3, multiply_by=3, square=True) == 27, 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 6
+
+Here is another NumPy array to test a function with:
+
+```{python}
+# DO NOT CHANGE THIS CODE, JUST RUN IT.
+test_array_3 = np.array(['Do', 'you', 'watch', 'Netflix?'])
+```
+
+Write a function called `put_together`.
+
+It should take a *positional* argument called array. This should be the input array.
+
+It should have a second *named* argument `all_lower` which should be `True` or `False`.
+
+If `all_lower` is `True`, then it should return a single string. This should be all of the strings in the input array, joined together. So for `test_array_3` it should return the string `do you watch netflix?`.
+
+If `all_lower` is `False`, then it should still return a single string. This should still be all of the strings in the input array, joined together, but these should all be upper case. So, for `test_array_3` it should return the string `DO YOU WATCH NETFLIX?`.
+
+**NOTE**: to pass the tests, the output strings *must* be exactly `do you watch netflix?` or `DO YOU WATCH NETFLIX?`, with the correct spacing...
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert all_lower(test_array_3, all_lower=False) == 'DO YOU WATCH NETFLIX?', 'Hmmm, that is not working right...'
+assert all_lower(test_array_3, all_lower=True) == 'do you watch netflix?', 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 7
+
+Here is a NumPy array to test a function with:
+
+```{python}
+# DO NOT CHANGE THIS CODE, JUST RUN IT.
+test_array_5 = np.array(['report.docx', 'photo.jpeg', 'data.csv', 'presentation.pptx'])
+```
+
+Write a function called `remove_extension` which takes one positional argument, an array of strings.
+
+It should return the array it is given, but with the file extension removed from every filename.
+
+So, `"report.docx"` should become `"report"` and so on.
+
+There are a few ways you can do this, one is with a `for` loop and string methods.
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert all(remove_extension(test_array_5) == np.array(['report', 'photo', 'data', 'presentation'])), 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Question 8
+
+Here is a NumPy array to test a function with:
+
+```{python}
+# DO NOT CHANGE THIS CODE, JUST RUN IT.
+test_array_6 = np.array([10, -5, 3, -8, 7, -2, 4])
+```
+
+Write a function called `median_positive` which takes one positional argument, an array of numbers.
+
+It should loop over the array it is given and create an output array.
+
+If a number is negative, it should NOT add it to the output array.
+
+If a number is positive, it should add it to the output array.
+
+It should return the *median* of the output array.
+
+So, for the test array above, it should return the median of `[10, 3, 7, 4]`.
+
+There are a few ways you can do this...
+
+```{python}
+# Define your function below.
+```
+
+```{python}
+# Test your function out in this cell.
+```
+
+### Run the next cell to mark your answer.
+
+```{python}
+# DO NOT CHANGE THIS CODE.
+# RUN THIS CELL TO MARK YOUR ANSWER.
+assert median_positive(test_array_6) == np.median([10, 3, 7, 4]), 'Hmmm, that is not working right...'
+
+jupyprint('*Well done! That is correct!*')
+```
+
+
+## Go back to the textbook:
+
+Click _[here](https://pxr687.github.io/Intro_Comp_Programming/index.html)_ to go back to the course textbook.

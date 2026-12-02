@@ -244,7 +244,7 @@ class person_with_hidden_name_WITH_PASSWORD():
     # Make the hidden attribute.
     __name = 'Pete'
     
-    # Make a method where we can access the hidden attribute, with a password.
+    # Make a method where we can see the access the hidden attribute, with a password.
     def enter_password(self, password):
         
         if password == "OKOKOK111":
@@ -273,6 +273,49 @@ person_with_hidden_name_WITH_PASSWORD().enter_password("OKOKOK11")
 
 The main benefit of this is that it lets us **protect class data from unwanted or accidental change**.
 
+### Getters and Setters
+
+Even if attributes are hidden (e.g. *encapsulated*), as we have seen they can still be accessed and modified. The name for methods that do this are:
+
+- accessor (or getter) : shows a hidden attribute
+
+- mutator (or setter) : changes a hidden attribute
+
+Video games are a good way to think about OOP. Think about a video game character. The character has some health points.
+
+We may want this to be encapsulated (we might want to show the *player's* health, but maybe not the health of other characters).
+
+So, we want it to be a hidden attribute.
+
+Look at the class definition below. It has an *accessor* method, for *showing* the health (to the developer). It also has a *mutator* method, for *changing* the health. Read the comments carefully:
+
+```{python}
+class Character():
+    def __init__(self, health_points):
+        self.__health_points = health_points  # Double underscore HIDES this attribute (e.g. makes it private)
+
+    # Accesso - this *shows* the health points.
+    def get_health(self):
+        return self.__health_points
+
+    # Mutator - this *changes* the health points.
+    def set_health(self, amount):
+        self.__health_points = amount
+```
+
+```{python}
+# Make an instance of the class.
+enemy_1 = Character(100)
+
+# Use the accessor method.
+print(enemy_1.get_health())
+
+# Use the mutator method to change the health points.
+enemy_1.set_health(250)
+
+# Show the updated health points.
+print(enemy_1.get_health())
+```
 
 ## References
 
@@ -283,7 +326,7 @@ And also the excellent Real Python guide: https://realpython.com/python3-object-
 
 ## Exercise - More Classes
 
-Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb) to launch the exercise.
+Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6c_more_making_classes.ipynb) to launch the exercise.
 
 
 ----------------------------------------------------------

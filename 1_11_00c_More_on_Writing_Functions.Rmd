@@ -152,9 +152,9 @@ subtract_a_from_b(a=10, b=8)
 subtract_a_from_b(b=8, a=10)
 ```
 
-## Exercise - More Functions (array methods, string methods, loops and logic inside functions)
+## Exercise - More Functions 
 
-Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6b_making_classes.ipynb) to launch the exercise.
+Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6a_more_writing_functions.ipynb) to launch the exercise.
 
 
 ----------------------------------------------------------
