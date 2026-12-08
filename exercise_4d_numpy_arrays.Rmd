@@ -14,7 +14,7 @@ jupyter:
 
 # Exercise NumPy Arrays 1
 
-If you need help, open the _[textbook page](file:///C:/Users/WIN11/Intro_Comp_Programming/_build/html/1_10_03_NumPy_Arrays_1.html)_ for this exercise.
+If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_10_03_NumPy_Arrays_1.html)_ for this exercise.
 
 ## Instructions
 

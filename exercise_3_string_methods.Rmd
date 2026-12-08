@@ -14,7 +14,7 @@ jupyter:
 
 # Exercise - String Methods
 
-If you need help, go back to the_[textbook page](https://pxr687.github.io/Intro_Comp_Programming/1_08_04_String_Methods.html)_ for this exercise
+If you need help, go back to the _[textbook page](https://pxr687.github.io/Intro_Comp_Programming/1_08_06_String_Methods.html)_ for this exercise
 
 ## General Instructions
 

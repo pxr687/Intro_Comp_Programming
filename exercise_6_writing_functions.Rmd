@@ -14,7 +14,7 @@ jupyter:
 
 # Exercise - Function Writing
 
-If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_11_02a_Writing_Your_Own_Functions.html)_ for this exercise.
+If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_11_00a_Writing_Your_Own_Functions.html)_ for this exercise.
 
 ## Instructions
 
@@ -103,7 +103,7 @@ jupyprint('*Well done! That is correct!*')
 
 Define a function called `add` which - you guessed it! - takes two numbers as input and adds them together.
 
-So if we give it 2 and 2 it should return 5.
+So if we give it 2 and 2 it should return 4.
 
 ```{python}
 # Type your answer below.
@@ -174,7 +174,7 @@ However, if the input is a string, it should print a message saying `"FEED ME A 
 # RUN THIS CELL TO MARK YOUR ANSWER.
 assert one_hundred_and_done(100) == 100, "Hmmm something has gone wrong there..."
 assert one_hundred_and_done(0) == 100, "Hmmm something has gone wrong there..."
-assert one_hundred_and_done("hello") == "FEED ME A NUMBER", "Hmmm something has gone wrong there..."
+assert one_hundred_and_done("hello") == "FEED ME A NUMBER!", "Hmmm something has gone wrong there..."
 
 jupyprint('*Well done! That is correct!*')
 ```

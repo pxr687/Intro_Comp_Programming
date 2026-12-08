@@ -106,6 +106,9 @@ parts:
   #   - file: 1_12_01_Data_Analysis_with_Pandas
   #   - file: 1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise
 
+  - caption: Revision Exercise Links
+    chapters:
+       - file: revision_exercise_links
 
   - caption: Scratchpad
     chapters:

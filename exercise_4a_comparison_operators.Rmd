@@ -1,6 +1,6 @@
 # Exercise 4a - Guess the number (using comparison operators)
 
-If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_08_05_Comparison_Operators.html)_ for this exercise.
+If you need help, open the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_08_07_Comparison_Operators.html)_ for this exercise.
 
 ## Instructions
 
