@@ -135,7 +135,12 @@ City of Exeter
 
 Use the `universities` data from the last question. Write another `for` loop, but this time on each repeat of the loop the string which begins with `"City of"` should be put into an array called `uni_to_city`.
 
-Make the `uni_to_city` array first, but with no data in it. Put the strings into it as your loop runs, so on the first repeat of the loop `City of Oxford` should get put into the `uni_to_city` array, as the first value. On the second repeat of the loop `City of Cambridge` should get put into the `uni_to_city` array, and so on. At the end of the loop `uni_to_city` should have these values in it:
+Make the `uni_to_city` array first, but with no data in it. Put the strings into it as your loop runs, so:
+
+- on the first repeat of the loop `City of Oxford` should get put into the `uni_to_city` array, as the first value. 
+- on the second repeat of the loop `City of Cambridge` should get put into the `uni_to_city` array, and so on. 
+
+At the end of the loop `uni_to_city` should have these values in it:
 
 ```
 "City of Oxford", "City of Cambridge", "City College London",
@@ -145,6 +150,8 @@ Make the `uni_to_city` array first, but with no data in it. Put the strings into
 "City of Southampton", "City of Liverpool", "City of Exeter"
 ```
 ...but all the values should be put there by your `for` loop.
+
+**AGAIN, DO NOT CHANGE THE DATA IN THE ORIGINAL `universities` LIST**.
 
 ```{python}
 # Your answer here.
@@ -181,7 +188,7 @@ jupyprint('*Well done! That is correct!*')
 
 ## Question 8
 
-Write a `for` loop which will loop over the `universities` array. It should print each value it loops over APART FROM THESE ONES: `"University of Nottingham"`, `"University of Warwick"`, `"University College London"`. 
+Write a `for` loop which will loop over the `universities` list. It should print each value it loops over APART FROM THESE ONES: `"University of Nottingham"`, `"University of Warwick"`, `"University College London"`. 
 
 It should also print a counter on each repeat (e.g. 1, 2, 3, 4 for the first 4 repeats etc). Show this with a message like `"Count = 4"`. So when your loop runs, this is what you should see: 
 
@@ -253,9 +260,7 @@ Write a Python program that:
 
 - Starts a countdown from 10.
 
-- Uses a `while` loop to print each countdown number, counting down to 1.
-
-- Decreases the countdown number by 1 after each iteration.
+- Uses a `while` loop to print each countdown number, counting down to 1, by decreasing the countdown number by 1 after each repeat.
 
 - Once the countdown finishes, prints "Kabooom!".
 

@@ -111,6 +111,10 @@ parts:
     chapters:
        - file: revision_exercise_links # END OF CLASS
        - file: more_revision_exercises # END OF CLASS
+
+  - caption: Python and Java
+    chapters:
+       - file: Python_to_Java
  
   - caption: Scratchpad
     chapters:
