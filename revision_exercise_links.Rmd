@@ -14,6 +14,10 @@ jupyter:
 
 # Revision Exercise Links
 
+Here are the links to some of the exercises we have done in class, to help you revise.
+
+Choose the topics that you know *least* well and practice those again (BUT even doing the easier ones will help you by strengthening your understanding...).
+
 ## Exercise - Python, Jupyter and Variables
 
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_1_python_jupyter_intro.ipynb) to launch the exercise on Binder.

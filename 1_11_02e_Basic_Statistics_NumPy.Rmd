@@ -1,0 +1,105 @@
+---
+jupyter:
+  jupytext:
+    text_representation:
+      extension: .Rmd
+      format_name: rmarkdown
+      format_version: '1.2'
+      jupytext_version: 1.19.5
+  kernelspec:
+    display_name: Python 3 (ipykernel)
+    language: python
+    name: python3
+---
+
+# Basic Statistics using NumPy
+
+On this page we will cover some basic statistics using NumPy. After this, we will look at the Pandas data science library (which is built using NumPy).
+
+First, let's get some data into Python. We will put our data at first into a list:
+
+```{python}
+import numpy as np
+
+test_scores_list = [86.05, 67.18, 83.26, 60.97, 91.45, 94.14, 65.57, 66.17, 95.99, 59.85]
+
+test_scores_list
+```
+
+As we know, we can convert our list into a NumPy array using the `np.array()` function:
+
+```{python}
+test_scores_array = np.array(test_scores_list)
+
+test_scores_array
+```
+
+Using a NumPy array let's us use NumPy array methods which are useful for statistics and data analysis.
+
+
+## The Arithmetic Mean (e.g. the Average)
+
+As we know, we can calculate the *average* (also called the *arithmetic mean*) using the `.mean()` array method:
+
+```{python}
+average_score = test_scores_array.mean()
+
+average_score
+```
+
+This is the *object oriented programming* way to get the mean (e.g. using *methods*).
+
+We can also use a *procedural programming* way, using the `np.mean()` function:
+
+```{python}
+average_score_from_function = np.mean(test_scores_array)
+
+average_score_from_function
+```
+
+These (obviously) give us the same result.
+
+
+## The Median
+
+The *median* is another useful statistic. It is the *middle number* in a group of numbers, when they are put from lowest to highest:
+
+```
+Values:  2    4    6    8    10
+         |    |    |    |    |
+         +----+----+----+----+
+                   ^
+                 MEDIAN
+                   6
+                   
+```
+
+To get the median in NumPy, we have to use the `np.median()` function (there is no array method to do this!):
+
+```{python tags=c("raises-exception")}
+# This doesn't work!
+test_scores_array.median()
+```
+
+```{python}
+# This DOES work!
+median_test_score = np.median(test_scores_array)
+
+median_test_score
+```
+
+## The Range (Maximum - Minimum)
+
+Often, we will want to know what the *range* of a set of numbers is. This is just the highest number minus the lowest number.
+
+We can calculate this easily using the `.max()` and `.min()` methods:
+
+```{python}
+test_score_range = test_scores_array.max() - test_scores_array.min()
+
+test_score_range
+```
+
+----------------------------------------------------------
+
+[🏡](intro.md).

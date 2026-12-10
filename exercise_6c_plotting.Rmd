@@ -73,6 +73,8 @@ This dataset has data from the [Titanic](https://en.wikipedia.org/wiki/Titanic) 
 
 Now, over to you. Building on the code on the _[textbook page](https://pxr687.github.io//Intro_Comp_Programming/1_12_00_Data_Visualization.html)_, make all of the following graphs, and try to do each one in the Procedural Programming *and* the OOP style, in different code cells.
 
+**Remember to convert your data to NumPy arrays first, using `np.array()`. This makes it simpler to type into the plotting code...**
+
 ## Scatterplots
 
 | Plot | Procedural (`plt`) | OOP (`ax`) |

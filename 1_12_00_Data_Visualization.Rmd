@@ -24,9 +24,7 @@ Data visualisation means showing data *visually*. Our brains are very good at se
 
 We explore data visualisation with the `matplotlib` library. I want to show you a real world use case of Procedural Programming AND Object Oriented Programming. `matplotlib` has a Procedural Programming interface, where we make our plots step-by-step with functions. It also as Object Oriented interface, where we create instances of graph classes and then use these to make our visualisations.
 
-First, we will import some data. We will use the `pandas` library to do this. We will use this library more in the next class, for now, just think of it like a really really really advanced Microsoft Excel.
-
-Here is how we read in a dataset as a *Pandas DataFrame*. This dataset shows how many airline passengers there were worldwide between 1949 and 1960.
+First, we will import some data. We will use both `numpy` and the `pandas` library to do this, to see how plotting works with both.
 
 ```{python}
 # Import `pandas`.
@@ -111,6 +109,47 @@ You'll notice here that we are using *functions*. You can read the code in the c
 
 Using `matplotlib` this way is in the *procedural programming style*.
 
+**Important:** the plotting syntax works the same with NumPy arrays.
+
+Let's convert some of the data from the Pandas DataFrame into a NumPy array:
+
+```{python}
+import numpy as np
+
+passengers_array = np.array(df['Thousands of Passengers'])
+
+passengers_array
+```
+
+**Important:** the data is the same here, but the NumPy array is a *simpler object* than a Pandas Series. Look again at the Pandas DataFrame Series:
+
+```{python}
+df['Thousands of Passengers']
+```
+
+It as a `name` attribute attached to it, which tells us what the data is:
+
+```{python}
+df['Thousands of Passengers'].name
+```
+
+This is what a Pandas Series is: a NumPy array with data in, *and* an attribute `name` which tells us what the data is!
+
+As mentioned above, we can plot the data straight from the NumPy array easily using the same plotting syntax:
+
+```{python}
+plt.hist(passengers_array)
+plt.show()
+```
+
+For convenience, I'm going to use `np.array()` to convert more of the data from the DataFrame into NumPy arrays (BUT I will make sure the variable name clearly tell us what the data is). 
+
+```{python}
+# Convert the `Month` data from a Pandas Series to a NumPy array.
+months = np.array(df['Month'])
+
+months
+```
 
 ## Object Oriented Plotting with `matplotlib`
 
@@ -122,7 +161,7 @@ Let's have a look at the same plot, but made using `matplotlib`'s Object Oriente
 fig, ax = plt.subplots()
 
 # Plot the histogram (notice that now we are using *methods* of the axes objects, instead of functions).
-ax.hist(df['Thousands of Passengers'])
+ax.hist(passengers_array)
 
 # Add axis labels (notice that now we are using *methods* of the axes objects, instead of functions).
 ax.set_xlabel('Thousands of Passengers')
@@ -160,8 +199,8 @@ We can do this in the procedural style, with the following code:
 
 ```{python}
 # Make the scatterplot.
-plt.scatter(x = df['Month'],
-            y = df['Thousands of Passengers'])
+plt.scatter(x = months,
+            y = passengers_array)
 
 # Add axis labels.
 plt.xlabel('Month')
@@ -183,8 +222,8 @@ We can use this slice of the data, with the `plt.xticks()` function, to make the
 
 ```{python}
 # Make the scatterplot.
-plt.scatter(x = df['Month'],
-            y = df['Thousands of Passengers'])
+plt.scatter(x = months,
+            y = passengers_array)
 
 # Add axis labels.
 plt.xlabel('Month')
@@ -209,8 +248,8 @@ A better way to show this data is to use the `plt.plot()` function. This will tr
 
 ```{python}
 # Make the line plot.
-plt.plot(df['Month'],
-         df['Thousands of Passengers'])
+plt.plot(months,
+         passengers_array)
 
 # Add axis labels.
 plt.xlabel('Month')
@@ -239,8 +278,8 @@ Just for completeness, here is how you make these two plots using the `matplotli
 fig, ax = plt.subplots()
 
 # Make the scatterplot.
-ax.scatter(x = df['Month'],
-           y = df['Thousands of Passengers'])
+ax.scatter(x = months,
+           y = passengers_array)
 
 # Add axis labels.
 ax.set_xlabel('Month')
@@ -258,8 +297,8 @@ plt.show()
 fig, ax = plt.subplots()
 
 # Make the line plot.
-ax.plot(df['Month'],
-        df['Thousands of Passengers'])
+ax.plot(months,
+        passengers_array)
 
 # Add axis labels.
 ax.set_xlabel('Month')

@@ -69,7 +69,7 @@ parts:
       - file: 1_10_03e_More_Maths_With_Arrays
       - file: 1_10_03f_Filling_Arrays
       - file: 1_10_03g_Boolean_Arrays_Boolean_Indexing
-      - file: 1_10_03g_Boolean_Arrays_Extra_Task  # THIS CLASS IN FIRST HOUR
+      - file: 1_10_03g_Boolean_Arrays_Extra_Task  # THIS CLASS (5)
 
   - caption: Iteration & Statistical Simulation
     chapters:
@@ -79,9 +79,9 @@ parts:
     - file: 1_10_03j3_More_Statistical_Simulation_Supreme_Court
     - file: 1_10_03k_Simulation_Task 
     - file: 1_10_03l2_While_Loops 
-    - file: 1_10_03l_Break_and_Continue # LOOPING EXERCISE IF DIDN'T DO IN LAST CLASS
+    - file: 1_10_03l_Break_and_Continue 
     - file: 1_10_03m_In_Class_Assignment
-    - file: 1_10_03n_Extra_Looping_Task # THIS CLASS IN FIRST HOUR
+    - file: 1_10_03n_Extra_Looping_Task # THIS CLASS (6)
 
   - caption: Principles of Software Development
     chapters:
@@ -90,26 +90,28 @@ parts:
 
   - caption: Functions & Classes
     chapters:
-    - file: 1_11_00a_Writing_Your_Own_Functions # THIS CLASS, DO EXERCISE IF DIDN'T DO IN LAST CLASS
-    - file: 1_11_00c_More_on_Writing_Functions # THIS CLASS, EXERCISE 
-    - file: 1_11_00b_Writing_Your_Own_Classes_and_Methods # THIS CLASS, EXERCISE 
-    # - file: 1_11_00d_More_on_Writing_Classes # THIS CLASS, EXERCISE NY
+    - file: 1_11_00a_Writing_Your_Own_Functions 
+    - file: 1_11_00c_More_on_Writing_Functions
+    - file: 1_11_00b_Writing_Your_Own_Classes_and_Methods 
+    - file: 1_11_00d_More_on_Writing_Classes # THIS CLASS (1)
 
   - caption: Test 2 - Review
     chapters:
     - file: 1_11_02d_Test_2_Review 
 
-  # - caption: Pandas Data Science Library + Matplotlib Data Visualisation
-  #   chapters:
-  #   - file: 1_11_03_Pandas_Data_Science 
-  #   - file: 1_12_00_Data_Visualization # EXERCISE 
-  #   - file: 1_12_01_Data_Analysis_with_Pandas
-  #   - file: 1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise
-
-  - caption: Revision Exercise Links
+  - caption: Pandas Data Science Library + Matplotlib Data Visualisation
     chapters:
-       - file: revision_exercise_links
+    - file: 1_11_02e_Basic_Statistics_NumPy # THIS CLASS (2)
+    - file: 1_11_03_Pandas_Data_Science  # THIS CLASS (3)
+    - file: 1_12_00_Data_Visualization # THIS CLASS (4) THEN EXTRA TASKS ABOVE
+    - file: 1_12_01_Data_Analysis_with_Pandas # END OF CLASS
+    - file: 1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise # END OF CLASS
 
+  - caption: Revision Exercises
+    chapters:
+       - file: revision_exercise_links # END OF CLASS
+       - file: more_revision_exercises # END OF CLASS
+ 
   - caption: Scratchpad
     chapters:
        - file: scratchpad

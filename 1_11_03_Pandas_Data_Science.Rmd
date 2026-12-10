@@ -27,7 +27,7 @@ import pandas as pd
 To read in a specific file, we use one of the Pandas `read` functions. Our file is a `csv` file, so we will use the `pd.read_csv()` function. We use a string of a filename/filepath to load the file:
 
 ```{python}
-df = pd.read_csv('data/children-per-woman-vs-human-development-index.csv')
+df = pd.read_csv('data/children-per-woman-vs-human-development-index-clean.csv')
 
 df
 ```
@@ -110,29 +110,55 @@ df[afghan_boolean_series].plot(x='Year',
                                kind='scatter');
 ```
 
-Hmmmm, that's weird, we have some *negative* values for year...this is because they are years *before* year [1 BCE](https://en.wikipedia.org/wiki/1st_century_BC).
-
-Let's use the `.unique()` method to investigate this (this shows us all of the, well, *unique* data values in a Series):
-
 ```{python}
-df[afghan_boolean_series]['Year'].unique()
-```
-
-We can use some more Boolean indexing to *remove* this negative values, to show only years *after* 1 BCE:
-
-```{python}
-df = df[df['Year'] > 0]
-
-df
-```
-
-```{python}
-# Save the Boolean Series as its own variable.
-afghan_boolean_series = df['Entity'] == 'Afghanistan'
-
-df[afghan_boolean_series].plot(x='Year', 
-                               y='Population',
+df[afghan_boolean_series].plot(x='Year',
+                               y='Fertility Rate',
                                kind='scatter');
+```
+
+```{python}
+df[afghan_boolean_series].plot(x='Year',
+                               y='Human Development Index',
+                               kind='scatter');
+```
+
+We can plot any variables we like. Here is the relationship between `Human Development Index` and `Fertility Rate`, for all countries, in all years:
+
+```{python}
+df.plot(kind='scatter', 
+        x='Human Development Index',
+        y='Fertility Rate');
+```
+
+We can use Boolean indexing to show the relationship in a single year:
+
+```{python}
+df[df['Year'] == 1996].plot(kind='scatter', 
+        x='Human Development Index',
+        y='Fertility Rate');
+```
+
+Using a `for` loop, we can look at the relationship change over time. Let's get some years to look at, by seeing what the lowest and highest year are, in the dataset:
+
+```{python}
+# Earliest year in the dataset.
+df['Year'].min()
+```
+
+```{python}
+# Latest year in the dataset.
+df['Year'].max()
+```
+
+Ok, so let's use the years 1990, 2000, 2010 and 2020, to see the relationship over the whole data:
+
+```{python}
+for year in [1990, 2000, 2010, 2020]:
+    
+    df[df['Year'] == year].plot(kind='scatter', 
+        x='Human Development Index',
+        y='Fertility Rate', 
+        title= str(year));
 ```
 
 We will look more at Data Frames after going through some ways to visualise data, on the next page...

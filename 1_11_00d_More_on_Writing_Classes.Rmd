@@ -294,7 +294,7 @@ class Character():
     def __init__(self, health_points):
         self.__health_points = health_points  # Double underscore HIDES this attribute (e.g. makes it private)
 
-    # Accesso - this *shows* the health points.
+    # Accessor - this *shows* the health points.
     def get_health(self):
         return self.__health_points
 

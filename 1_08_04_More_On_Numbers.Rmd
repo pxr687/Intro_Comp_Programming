@@ -432,6 +432,83 @@ We will now do another exercise!
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_2b_scientific_notation.ipynb) to launch the exercise on Binder.
 
 
+## Number Systems and Conversions
+
+The normal way we represent numbers is in base 10.
+
+There are other ways of representing numbers that it is important to be aware of.
+
+Binary numbers use base 2, instead of base 10. This means that we count using [only the digits 0 and 1](https://dictionary.cambridge.org/dictionary/english/base-two).
+
+So, the number 9 becomes 1001 as a binary number, like this:
+
+```
+Power of 2:  2³   2²   2¹   2⁰
+             |    |    |    |
+Value:       8    4    2    1
+             |    |    |    |
+Is it in 9?: 1    0    0    1               
+```
+
+The number on the *right* of the binary number is $2^0$, each number going left has 1 added to its power ($2^1, 2^2, 2^3$ and so on).
+
+$2^3$ is 8, which *is* in the number 9, so it gets a 1 in the final row of the diagram above. $2^1$ must be added to 8, to get 9, so that also gets a 1. Using these numbers, we cannot make 9 with 4 ($2^2$) and 2 ($2^1$), so these get a 0. Have a look at the diagram again below to make sure you follow this:
+
+```
+Power of 2:  2³   2²   2¹   2⁰
+             |    |    |    |
+Value:       8    4    2    1
+             |    |    |    |
+Is it in 9?: 1    0    0    1               
+```
+
+We can use the Python function `bin()` to convert a number from decimal to binary:
+
+```{python}
+# Decimal number.
+nine_as_decimal = 9
+
+nine_as_decimal
+```
+
+```{python}
+nine_as_binary = bin(9)
+
+nine_as_binary
+```
+
+The `0b` tells us this is a binary number.
+
+Some other number systems are shown below, along with how to convert decimal numbers to them, using Python:
+
+```{python}
+# Our decimal number.
+decimal_1 = 1
+
+decimal_1
+```
+
+```{python}
+# Convert to binary.
+binary_10 = bin(1)
+
+binary_10
+```
+
+```{python}
+# Convert to hexadecimal (a different number system, like binary).
+hexadecimal_10 = hex(1)
+
+hexadecimal_10
+```
+
+```{python}
+# Convert to octal (a different number system, like binary).
+octal_10 = oct(1)
+
+octal_10
+```
+
 ----------------------------------------------------------
 
 [🏡](intro.md).
