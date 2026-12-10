@@ -66,6 +66,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Introduction to Data Visualisation with matplotlib" href="1_12_00_Data_Visualization.html" />
+    <link rel="prev" title="Basic Statistics using NumPy" href="1_11_02e_Basic_Statistics_NumPy.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -166,8 +168,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -309,14 +309,32 @@
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Revision Exercise Links</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02e_Basic_Statistics_NumPy.html">Basic Statistics using NumPy</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Pandas for Data Science</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_00_Data_Visualization.html">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Revision Exercises</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="revision_exercise_links.html">Revision Exercise Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="more_revision_exercises.html">More Revision Exercises</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python and Java</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Python_to_Java.html">Python and Java Comparison</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -543,7 +561,7 @@
 <p>To read in a specific file, we use one of the Pandas <code class="docutils literal notranslate"><span class="pre">read</span></code> functions. Our file is a <code class="docutils literal notranslate"><span class="pre">csv</span></code> file, so we will use the <code class="docutils literal notranslate"><span class="pre">pd.read_csv()</span></code> function. We use a string of a filename/filepath to load the file:</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'data/children-per-woman-vs-human-development-index.csv'</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s1">'data/children-per-woman-vs-human-development-index-clean.csv'</span><span class="p">)</span>
 
 <span class="n">df</span>
 </pre></div>
@@ -574,7 +592,6 @@
       <th>Fertility Rate</th>
       <th>Human Development Index</th>
       <th>Population</th>
-      <th>Region</th>
     </tr>
   </thead>
   <tbody>
@@ -582,51 +599,46 @@
       <th>0</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1950</td>
-      <td>7.248</td>
-      <td>NaN</td>
-      <td>7776133.0</td>
-      <td>NaN</td>
+      <td>1990</td>
+      <td>7.576</td>
+      <td>0.284</td>
+      <td>12045622.0</td>
     </tr>
     <tr>
       <th>1</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1951</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7879295.0</td>
-      <td>NaN</td>
+      <td>1991</td>
+      <td>7.631</td>
+      <td>0.292</td>
+      <td>12238831.0</td>
     </tr>
     <tr>
       <th>2</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1952</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7987737.0</td>
-      <td>NaN</td>
+      <td>1992</td>
+      <td>7.703</td>
+      <td>0.299</td>
+      <td>13278937.0</td>
     </tr>
     <tr>
       <th>3</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1953</td>
-      <td>7.266</td>
-      <td>NaN</td>
-      <td>8096656.0</td>
-      <td>NaN</td>
+      <td>1993</td>
+      <td>7.761</td>
+      <td>0.307</td>
+      <td>14943125.0</td>
     </tr>
     <tr>
       <th>4</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1954</td>
-      <td>7.254</td>
-      <td>NaN</td>
-      <td>8207910.0</td>
-      <td>NaN</td>
+      <td>1994</td>
+      <td>7.767</td>
+      <td>0.300</td>
+      <td>16250755.0</td>
     </tr>
     <tr>
       <th>...</th>
@@ -636,61 +648,55 @@
       <td>...</td>
       <td>...</td>
       <td>...</td>
-      <td>...</td>
     </tr>
     <tr>
-      <th>59906</th>
+      <th>5836</th>
       <td>Zimbabwe</td>
       <td>ZWE</td>
-      <td>1945</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2519116.0</td>
-      <td>NaN</td>
+      <td>2018</td>
+      <td>3.744</td>
+      <td>0.564</td>
+      <td>15034396.0</td>
     </tr>
     <tr>
-      <th>59907</th>
+      <th>5837</th>
       <td>Zimbabwe</td>
       <td>ZWE</td>
-      <td>1946</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2567459.0</td>
-      <td>NaN</td>
+      <td>2019</td>
+      <td>3.748</td>
+      <td>0.560</td>
+      <td>15271330.0</td>
     </tr>
     <tr>
-      <th>59908</th>
+      <th>5838</th>
       <td>Zimbabwe</td>
       <td>ZWE</td>
-      <td>1947</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2616729.0</td>
-      <td>NaN</td>
+      <td>2020</td>
+      <td>3.754</td>
+      <td>0.554</td>
+      <td>15526837.0</td>
     </tr>
     <tr>
-      <th>59909</th>
+      <th>5839</th>
       <td>Zimbabwe</td>
       <td>ZWE</td>
-      <td>1948</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2666945.0</td>
-      <td>NaN</td>
+      <td>2021</td>
+      <td>3.765</td>
+      <td>0.549</td>
+      <td>15797165.0</td>
     </tr>
     <tr>
-      <th>59910</th>
+      <th>5840</th>
       <td>Zimbabwe</td>
       <td>ZWE</td>
-      <td>1949</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2725021.0</td>
-      <td>NaN</td>
+      <td>2022</td>
+      <td>3.767</td>
+      <td>0.550</td>
+      <td>16069010.0</td>
     </tr>
   </tbody>
 </table>
-<p>59911 rows × 7 columns</p>
+<p>5841 rows × 6 columns</p>
 </div></div></div>
 </div>
 <p>Reading in this data has created an <em>instance</em> of the Pandas DataFrame class:</p>
@@ -720,18 +726,18 @@ being knowledgeable, and a decent standard of living.” From <a class="referenc
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0        Afghanistan
-1        Afghanistan
-2        Afghanistan
-3        Afghanistan
-4        Afghanistan
-            ...     
-59906       Zimbabwe
-59907       Zimbabwe
-59908       Zimbabwe
-59909       Zimbabwe
-59910       Zimbabwe
-Name: Entity, Length: 59911, dtype: str
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0       Afghanistan
+1       Afghanistan
+2       Afghanistan
+3       Afghanistan
+4       Afghanistan
+           ...     
+5836       Zimbabwe
+5837       Zimbabwe
+5838       Zimbabwe
+5839       Zimbabwe
+5840       Zimbabwe
+Name: Entity, Length: 5841, dtype: str
 </pre></div>
 </div>
 </div>
@@ -763,7 +769,7 @@ Name: Entity, Length: 59911, dtype: str
  ...
     'Zimbabwe',    'Zimbabwe',    'Zimbabwe',    'Zimbabwe',    'Zimbabwe',
     'Zimbabwe',    'Zimbabwe',    'Zimbabwe',    'Zimbabwe',    'Zimbabwe']
-Length: 59911, dtype: str
+Length: 5841, dtype: str
 </pre></div>
 </div>
 </div>
@@ -790,7 +796,7 @@ Length: 59911, dtype: str
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(49739017.59220643)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(74596695.15254237)
 </pre></div>
 </div>
 </div>
@@ -803,14 +809,14 @@ Length: 59911, dtype: str
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>count    5.917700e+04
-mean     4.973902e+07
-std      2.946176e+08
-min      1.000000e+00
-25%      1.510100e+05
-50%      1.436149e+06
-75%      6.946610e+06
-max      8.091735e+09
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>count    5.841000e+03
+mean     7.459670e+07
+std      5.204250e+08
+min      8.778000e+03
+25%      2.172010e+06
+50%      7.936177e+06
+75%      2.539994e+07
+max      8.021407e+09
 Name: Population, dtype: float64
 </pre></div>
 </div>
@@ -828,18 +834,18 @@ Name: Population, dtype: float64
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0         True
-1         True
-2         True
-3         True
-4         True
-         ...  
-59906    False
-59907    False
-59908    False
-59909    False
-59910    False
-Name: Entity, Length: 59911, dtype: bool
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0        True
+1        True
+2        True
+3        True
+4        True
+        ...  
+5836    False
+5837    False
+5838    False
+5839    False
+5840    False
+Name: Entity, Length: 5841, dtype: bool
 </pre></div>
 </div>
 </div>
@@ -881,7 +887,6 @@ Name: Entity, Length: 59911, dtype: bool
       <th>Fertility Rate</th>
       <th>Human Development Index</th>
       <th>Population</th>
-      <th>Region</th>
     </tr>
   </thead>
   <tbody>
@@ -889,115 +894,301 @@ Name: Entity, Length: 59911, dtype: bool
       <th>0</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1950</td>
-      <td>7.248</td>
-      <td>NaN</td>
-      <td>7776133.0</td>
-      <td>NaN</td>
+      <td>1990</td>
+      <td>7.576</td>
+      <td>0.284</td>
+      <td>12045622.0</td>
     </tr>
     <tr>
       <th>1</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1951</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7879295.0</td>
-      <td>NaN</td>
+      <td>1991</td>
+      <td>7.631</td>
+      <td>0.292</td>
+      <td>12238831.0</td>
     </tr>
     <tr>
       <th>2</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1952</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7987737.0</td>
-      <td>NaN</td>
+      <td>1992</td>
+      <td>7.703</td>
+      <td>0.299</td>
+      <td>13278937.0</td>
     </tr>
     <tr>
       <th>3</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1953</td>
-      <td>7.266</td>
-      <td>NaN</td>
-      <td>8096656.0</td>
-      <td>NaN</td>
+      <td>1993</td>
+      <td>7.761</td>
+      <td>0.307</td>
+      <td>14943125.0</td>
     </tr>
     <tr>
       <th>4</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1954</td>
-      <td>7.254</td>
-      <td>NaN</td>
-      <td>8207910.0</td>
-      <td>NaN</td>
+      <td>1994</td>
+      <td>7.767</td>
+      <td>0.300</td>
+      <td>16250755.0</td>
     </tr>
     <tr>
-      <th>...</th>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-    </tr>
-    <tr>
-      <th>256</th>
+      <th>5</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1945</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>6917471.0</td>
-      <td>NaN</td>
+      <td>1995</td>
+      <td>7.767</td>
+      <td>0.318</td>
+      <td>17065794.0</td>
     </tr>
     <tr>
-      <th>257</th>
+      <th>6</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1946</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>7023527.0</td>
-      <td>NaN</td>
+      <td>1996</td>
+      <td>7.757</td>
+      <td>0.326</td>
+      <td>17763221.0</td>
     </tr>
     <tr>
-      <th>258</th>
+      <th>7</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1947</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>7131209.0</td>
-      <td>NaN</td>
+      <td>1997</td>
+      <td>7.732</td>
+      <td>0.330</td>
+      <td>18452049.0</td>
     </tr>
     <tr>
-      <th>259</th>
+      <th>8</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1948</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>7240542.0</td>
-      <td>NaN</td>
+      <td>1998</td>
+      <td>7.693</td>
+      <td>0.329</td>
+      <td>19159955.0</td>
     </tr>
     <tr>
-      <th>260</th>
+      <th>9</th>
       <td>Afghanistan</td>
       <td>AFG</td>
-      <td>1949</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>7356890.0</td>
-      <td>NaN</td>
+      <td>1999</td>
+      <td>7.641</td>
+      <td>0.337</td>
+      <td>19887737.0</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2000</td>
+      <td>7.566</td>
+      <td>0.340</td>
+      <td>20130279.0</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2001</td>
+      <td>7.453</td>
+      <td>0.344</td>
+      <td>20284252.0</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2002</td>
+      <td>7.320</td>
+      <td>0.368</td>
+      <td>21378081.0</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2003</td>
+      <td>7.174</td>
+      <td>0.379</td>
+      <td>22733007.0</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2004</td>
+      <td>7.018</td>
+      <td>0.395</td>
+      <td>23560598.0</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2005</td>
+      <td>6.858</td>
+      <td>0.402</td>
+      <td>24404520.0</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2006</td>
+      <td>6.686</td>
+      <td>0.410</td>
+      <td>25424050.0</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2007</td>
+      <td>6.508</td>
+      <td>0.426</td>
+      <td>25909790.0</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2008</td>
+      <td>6.392</td>
+      <td>0.431</td>
+      <td>26482577.0</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2009</td>
+      <td>6.295</td>
+      <td>0.441</td>
+      <td>27466056.0</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2010</td>
+      <td>6.195</td>
+      <td>0.449</td>
+      <td>28284036.0</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2011</td>
+      <td>6.094</td>
+      <td>0.457</td>
+      <td>29347668.0</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2012</td>
+      <td>5.985</td>
+      <td>0.467</td>
+      <td>30559988.0</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2013</td>
+      <td>5.879</td>
+      <td>0.475</td>
+      <td>31622662.0</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2014</td>
+      <td>5.770</td>
+      <td>0.480</td>
+      <td>32792472.0</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2015</td>
+      <td>5.652</td>
+      <td>0.479</td>
+      <td>33831716.0</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2016</td>
+      <td>5.542</td>
+      <td>0.483</td>
+      <td>34700565.0</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2017</td>
+      <td>5.433</td>
+      <td>0.485</td>
+      <td>35688889.0</td>
+    </tr>
+    <tr>
+      <th>28</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2018</td>
+      <td>5.327</td>
+      <td>0.486</td>
+      <td>36742997.0</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2019</td>
+      <td>5.238</td>
+      <td>0.492</td>
+      <td>37856071.0</td>
+    </tr>
+    <tr>
+      <th>30</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2020</td>
+      <td>5.145</td>
+      <td>0.488</td>
+      <td>39068933.0</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2021</td>
+      <td>5.039</td>
+      <td>0.473</td>
+      <td>40000360.0</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>Afghanistan</td>
+      <td>AFG</td>
+      <td>2022</td>
+      <td>4.932</td>
+      <td>0.462</td>
+      <td>40578801.0</td>
     </tr>
   </tbody>
 </table>
-<p>261 rows × 7 columns</p>
 </div></div></div>
 </div>
 <p>We will look more at data visualisation in a moment, but this kind of filtering lets us do things like plot the data for one country, for instance:</p>
@@ -1010,221 +1201,103 @@ Name: Entity, Length: 59911, dtype: bool
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/c32b7cf839b092d930eddc5f90035d20f9c717d75017de0f9dd2ddce3e23b7a5.png" src="_images/c32b7cf839b092d930eddc5f90035d20f9c717d75017de0f9dd2ddce3e23b7a5.png" />
+<img alt="_images/3dd3a5121a23ad3a342fc5c34a0eb85f46082245b300acb99506335f1b6232ad.png" src="_images/3dd3a5121a23ad3a342fc5c34a0eb85f46082245b300acb99506335f1b6232ad.png" />
 </div>
-</div>
-<p>Hmmmm, that’s weird, we have some <em>negative</em> values for year…this is because they are years <em>before</em> year <a class="reference external" href="https://en.wikipedia.org/wiki/1st_century_BC">1 BCE</a>.</p>
-<p>Let’s use the <code class="docutils literal notranslate"><span class="pre">.unique()</span></code> method to investigate this (this shows us all of the, well, <em>unique</em> data values in a Series):</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="n">afghan_boolean_series</span><span class="p">][</span><span class="s1">'Year'</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([  1950,   1951,   1952,   1953,   1954,   1955,   1956,   1957,
-         1958,   1959,   1960,   1961,   1962,   1963,   1964,   1965,
-         1966,   1967,   1968,   1969,   1970,   1971,   1972,   1973,
-         1974,   1975,   1976,   1977,   1978,   1979,   1980,   1981,
-         1982,   1983,   1984,   1985,   1986,   1987,   1988,   1989,
-         1990,   1991,   1992,   1993,   1994,   1995,   1996,   1997,
-         1998,   1999,   2000,   2001,   2002,   2003,   2004,   2005,
-         2006,   2007,   2008,   2009,   2010,   2011,   2012,   2013,
-         2014,   2015,   2016,   2017,   2018,   2019,   2020,   2021,
-         2022,   2023, -10000,  -9000,  -8000,  -7000,  -6000,  -5000,
-        -4000,  -3000,  -2000,  -1000,      0,    100,    200,    300,
-          400,    500,    600,    700,    800,    900,   1000,   1100,
-         1200,   1300,   1400,   1500,   1600,   1700,   1710,   1720,
-         1730,   1740,   1750,   1760,   1770,   1780,   1790,   1800,
-         1801,   1802,   1803,   1804,   1805,   1806,   1807,   1808,
-         1809,   1810,   1811,   1812,   1813,   1814,   1815,   1816,
-         1817,   1818,   1819,   1820,   1821,   1822,   1823,   1824,
-         1825,   1826,   1827,   1828,   1829,   1830,   1831,   1832,
-         1833,   1834,   1835,   1836,   1837,   1838,   1839,   1840,
-         1841,   1842,   1843,   1844,   1845,   1846,   1847,   1848,
-         1849,   1850,   1851,   1852,   1853,   1854,   1855,   1856,
-         1857,   1858,   1859,   1860,   1861,   1862,   1863,   1864,
-         1865,   1866,   1867,   1868,   1869,   1870,   1871,   1872,
-         1873,   1874,   1875,   1876,   1877,   1878,   1879,   1880,
-         1881,   1882,   1883,   1884,   1885,   1886,   1887,   1888,
-         1889,   1890,   1891,   1892,   1893,   1894,   1895,   1896,
-         1897,   1898,   1899,   1900,   1901,   1902,   1903,   1904,
-         1905,   1906,   1907,   1908,   1909,   1910,   1911,   1912,
-         1913,   1914,   1915,   1916,   1917,   1918,   1919,   1920,
-         1921,   1922,   1923,   1924,   1925,   1926,   1927,   1928,
-         1929,   1930,   1931,   1932,   1933,   1934,   1935,   1936,
-         1937,   1938,   1939,   1940,   1941,   1942,   1943,   1944,
-         1945,   1946,   1947,   1948,   1949])
-</pre></div>
-</div>
-</div>
-</div>
-<p>We can use some more Boolean indexing to <em>remove</em> this negative values, to show only years <em>after</em> 1 BCE:</p>
-<div class="cell docutils container">
-<div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">]</span>
-
-<span class="n">df</span>
-</pre></div>
-</div>
-</div>
-<div class="cell_output docutils container">
-<div class="output text_html"><div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Entity</th>
-      <th>Code</th>
-      <th>Year</th>
-      <th>Fertility Rate</th>
-      <th>Human Development Index</th>
-      <th>Population</th>
-      <th>Region</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>Afghanistan</td>
-      <td>AFG</td>
-      <td>1950</td>
-      <td>7.248</td>
-      <td>NaN</td>
-      <td>7776133.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>Afghanistan</td>
-      <td>AFG</td>
-      <td>1951</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7879295.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>Afghanistan</td>
-      <td>AFG</td>
-      <td>1952</td>
-      <td>7.260</td>
-      <td>NaN</td>
-      <td>7987737.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>Afghanistan</td>
-      <td>AFG</td>
-      <td>1953</td>
-      <td>7.266</td>
-      <td>NaN</td>
-      <td>8096656.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>Afghanistan</td>
-      <td>AFG</td>
-      <td>1954</td>
-      <td>7.254</td>
-      <td>NaN</td>
-      <td>8207910.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>...</th>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-      <td>...</td>
-    </tr>
-    <tr>
-      <th>59906</th>
-      <td>Zimbabwe</td>
-      <td>ZWE</td>
-      <td>1945</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2519116.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>59907</th>
-      <td>Zimbabwe</td>
-      <td>ZWE</td>
-      <td>1946</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2567459.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>59908</th>
-      <td>Zimbabwe</td>
-      <td>ZWE</td>
-      <td>1947</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2616729.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>59909</th>
-      <td>Zimbabwe</td>
-      <td>ZWE</td>
-      <td>1948</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2666945.0</td>
-      <td>NaN</td>
-    </tr>
-    <tr>
-      <th>59910</th>
-      <td>Zimbabwe</td>
-      <td>ZWE</td>
-      <td>1949</td>
-      <td>NaN</td>
-      <td>NaN</td>
-      <td>2725021.0</td>
-      <td>NaN</td>
-    </tr>
-  </tbody>
-</table>
-<p>57822 rows × 7 columns</p>
-</div></div></div>
 </div>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Save the Boolean Series as its own variable.</span>
-<span class="n">afghan_boolean_series</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Entity'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'Afghanistan'</span>
-
-<span class="n">df</span><span class="p">[</span><span class="n">afghan_boolean_series</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'Year'</span><span class="p">,</span> 
-                               <span class="n">y</span><span class="o">=</span><span class="s1">'Population'</span><span class="p">,</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="n">afghan_boolean_series</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'Year'</span><span class="p">,</span>
+                               <span class="n">y</span><span class="o">=</span><span class="s1">'Fertility Rate'</span><span class="p">,</span>
                                <span class="n">kind</span><span class="o">=</span><span class="s1">'scatter'</span><span class="p">);</span>
 </pre></div>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/afadb1de1f7521d9a970462056298e0c8e1c6f309de3ce68fc344cae958e1a19.png" src="_images/afadb1de1f7521d9a970462056298e0c8e1c6f309de3ce68fc344cae958e1a19.png" />
+<img alt="_images/152edb50d70ef8dcdf6d2f1b9b3ce0ae0673aa7300e957b539009bb6e4290031.png" src="_images/152edb50d70ef8dcdf6d2f1b9b3ce0ae0673aa7300e957b539009bb6e4290031.png" />
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="n">afghan_boolean_series</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="s1">'Year'</span><span class="p">,</span>
+                               <span class="n">y</span><span class="o">=</span><span class="s1">'Human Development Index'</span><span class="p">,</span>
+                               <span class="n">kind</span><span class="o">=</span><span class="s1">'scatter'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/d3a5433071b06e00d16d041f49f24c1b1da1b3ce28344b93b62f6ebf0dbd6ed0.png" src="_images/d3a5433071b06e00d16d041f49f24c1b1da1b3ce28344b93b62f6ebf0dbd6ed0.png" />
+</div>
+</div>
+<p>We can plot any variables we like. Here is the relationship between <code class="docutils literal notranslate"><span class="pre">Human</span> <span class="pre">Development</span> <span class="pre">Index</span></code> and <code class="docutils literal notranslate"><span class="pre">Fertility</span> <span class="pre">Rate</span></code>, for all countries, in all years:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'scatter'</span><span class="p">,</span> 
+        <span class="n">x</span><span class="o">=</span><span class="s1">'Human Development Index'</span><span class="p">,</span>
+        <span class="n">y</span><span class="o">=</span><span class="s1">'Fertility Rate'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/ab76373acb39ef2763f81f49d923149bafb86b0334f9558674e81419666bf1f3.png" src="_images/ab76373acb39ef2763f81f49d923149bafb86b0334f9558674e81419666bf1f3.png" />
+</div>
+</div>
+<p>We can use Boolean indexing to show the relationship in a single year:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1996</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'scatter'</span><span class="p">,</span> 
+        <span class="n">x</span><span class="o">=</span><span class="s1">'Human Development Index'</span><span class="p">,</span>
+        <span class="n">y</span><span class="o">=</span><span class="s1">'Fertility Rate'</span><span class="p">);</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/bb8fc3bf18f1aa26b727a2cead7b0466b76d7e513847a11e99572aed9b509f04.png" src="_images/bb8fc3bf18f1aa26b727a2cead7b0466b76d7e513847a11e99572aed9b509f04.png" />
+</div>
+</div>
+<p>Using a <code class="docutils literal notranslate"><span class="pre">for</span></code> loop, we can look at the relationship change over time. Let’s get some years to look at, by seeing what the lowest and highest year are, in the dataset:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Earliest year in the dataset.</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(1990)
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Latest year in the dataset.</span>
+<span class="n">df</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(2022)
+</pre></div>
+</div>
+</div>
+</div>
+<p>Ok, so let’s use the years 1990, 2000, 2010 and 2020, to see the relationship over the whole data:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">year</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">2010</span><span class="p">,</span> <span class="mi">2020</span><span class="p">]:</span>
+    
+    <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s1">'Year'</span><span class="p">]</span> <span class="o">==</span> <span class="n">year</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">'scatter'</span><span class="p">,</span> 
+        <span class="n">x</span><span class="o">=</span><span class="s1">'Human Development Index'</span><span class="p">,</span>
+        <span class="n">y</span><span class="o">=</span><span class="s1">'Fertility Rate'</span><span class="p">,</span> 
+        <span class="n">title</span><span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">year</span><span class="p">));</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/6301de93488fa96d4f5aba778fec408c18e36d533b80e16ef90b711fde068e5d.png" src="_images/6301de93488fa96d4f5aba778fec408c18e36d533b80e16ef90b711fde068e5d.png" />
+<img alt="_images/303d12f241e01a7b767ea36dce5e7872e5ad70c9f9392c79ffa6665dd705e57f.png" src="_images/303d12f241e01a7b767ea36dce5e7872e5ad70c9f9392c79ffa6665dd705e57f.png" />
+<img alt="_images/4254e762466c82162086100219671933d316d49e81e4262daf993709b3bd45d0.png" src="_images/4254e762466c82162086100219671933d316d49e81e4262daf993709b3bd45d0.png" />
+<img alt="_images/71b60447a5c76c90e687887ff9d066a2d275aef25e54d23e659ecaacc87f3e22.png" src="_images/71b60447a5c76c90e687887ff9d066a2d275aef25e54d23e659ecaacc87f3e22.png" />
 </div>
 </div>
 <p>We will look more at Data Frames after going through some ways to visualise data, on the next page…</p>
@@ -1263,6 +1336,24 @@ Name: Entity, Length: 59911, dtype: bool
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_11_02e_Basic_Statistics_NumPy.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Basic Statistics using NumPy</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_12_00_Data_Visualization.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               

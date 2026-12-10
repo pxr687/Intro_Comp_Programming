@@ -66,6 +66,8 @@
     <link rel="icon" href="_static/logo.ico"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Data Analysis (Permutation Testing) - Mixed martial arts and head trauma" href="1_12_01_Data_Analysis_with_Pandas.html" />
+    <link rel="prev" title="Pandas for Data Science" href="1_11_03_Pandas_Data_Science.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
@@ -166,8 +168,6 @@
     <div class="bd-container__inner bd-page-width">
       
       
-      
-        
       
       <dialog id="pst-primary-sidebar-modal"></dialog>
       <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
@@ -309,14 +309,32 @@
 <li class="toctree-l1"><a class="reference internal" href="1_11_00a_Writing_Your_Own_Functions.html">Writing Your Own Functions (Procedural Programming Style)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="1_11_00c_More_on_Writing_Functions.html">More on Writing Your Own Functions</a></li>
 <li class="toctree-l1"><a class="reference internal" href="1_11_00b_Writing_Your_Own_Classes_and_Methods.html">Writing Your Own Classes and Methods (Object Oriented Programming Style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_00d_More_on_Writing_Classes.html">More on Writing Your Own Classes - Principles of Object Oriented Programming</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Test 2 - Review</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="1_11_02d_Test_2_Review.html">Test 2 - Review</a></li>
 </ul>
-<p aria-level="2" class="caption" role="heading"><span class="caption-text">Revision Exercise Links</span></p>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Pandas Data Science Library + Matplotlib Data Visualisation</span></p>
+<ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="1_11_02e_Basic_Statistics_NumPy.html">Basic Statistics using NumPy</a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_11_03_Pandas_Data_Science.html">Pandas for Data Science</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Introduction to Data Visualisation with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code></a></li>
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas.html">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</a></li>
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="1_12_01_Data_Analysis_with_Pandas_Exploratory_Analysis_Exercise.html">Data Analysis with Pandas - Exercise</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Revision Exercises</span></p>
 <ul class="nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="revision_exercise_links.html">Revision Exercise Links</a></li>
+<li class="toctree-l1"><a class="reference internal" href="more_revision_exercises.html">More Revision Exercises</a></li>
+</ul>
+<p aria-level="2" class="caption" role="heading"><span class="caption-text">Python and Java</span></p>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="Python_to_Java.html">Python and Java Comparison</a></li>
 </ul>
 <p aria-level="2" class="caption" role="heading"><span class="caption-text">Scratchpad</span></p>
 <ul class="nav bd-sidenav">
@@ -543,8 +561,7 @@
 </ul>
 <p>Data visualisation means showing data <em>visually</em>. Our brains are very good at seeing the relationship between variables when we look at the data as <em>graphs</em> instead of looking at numbers in a table.</p>
 <p>We explore data visualisation with the <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> library. I want to show you a real world use case of Procedural Programming AND Object Oriented Programming. <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> has a Procedural Programming interface, where we make our plots step-by-step with functions. It also as Object Oriented interface, where we create instances of graph classes and then use these to make our visualisations.</p>
-<p>First, we will import some data. We will use the <code class="docutils literal notranslate"><span class="pre">pandas</span></code> library to do this. We will use this library more in the next class, for now, just think of it like a really really really advanced Microsoft Excel.</p>
-<p>Here is how we read in a dataset as a <em>Pandas DataFrame</em>. This dataset shows how many airline passengers there were worldwide between 1949 and 1960.</p>
+<p>First, we will import some data. We will use both <code class="docutils literal notranslate"><span class="pre">numpy</span></code> and the <code class="docutils literal notranslate"><span class="pre">pandas</span></code> library to do this, to see how plotting works with both.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Import `pandas`.</span>
@@ -933,6 +950,125 @@ Name: Month, Length: 144, dtype: str
 <p><code class="docutils literal notranslate"><span class="pre">plt.title()</span></code> → Set the plot title.</p>
 <p><code class="docutils literal notranslate"><span class="pre">plt.show()</span></code> → Display the plot.</p>
 <p>Using <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code> this way is in the <em>procedural programming style</em>.</p>
+<p><strong>Important:</strong> the plotting syntax works the same with NumPy arrays.</p>
+<p>Let’s convert some of the data from the Pandas DataFrame into a NumPy array:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">passengers_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+
+<span class="n">passengers_array</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([112, 118, 132, 129, 121, 135, 148, 148, 136, 119, 104, 118, 115,
+       126, 141, 135, 125, 149, 170, 170, 158, 133, 114, 140, 145, 150,
+       178, 163, 172, 178, 199, 199, 184, 162, 146, 166, 171, 180, 193,
+       181, 183, 218, 230, 242, 209, 191, 172, 194, 196, 196, 236, 235,
+       229, 243, 264, 272, 237, 211, 180, 201, 204, 188, 235, 227, 234,
+       264, 302, 293, 259, 229, 203, 229, 242, 233, 267, 269, 270, 315,
+       364, 347, 312, 274, 237, 278, 284, 277, 317, 313, 318, 374, 413,
+       405, 355, 306, 271, 306, 315, 301, 356, 348, 355, 422, 465, 467,
+       404, 347, 305, 336, 340, 318, 362, 348, 363, 435, 491, 505, 404,
+       359, 310, 337, 360, 342, 406, 396, 420, 472, 548, 559, 463, 407,
+       362, 405, 417, 391, 419, 461, 472, 535, 622, 606, 508, 461, 390,
+       432])
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Important:</strong> the data is the same here, but the NumPy array is a <em>simpler object</em> than a Pandas Series. Look again at the Pandas DataFrame Series:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>0      112
+1      118
+2      132
+3      129
+4      121
+      ... 
+139    606
+140    508
+141    461
+142    390
+143    432
+Name: Thousands of Passengers, Length: 144, dtype: int64
+</pre></div>
+</div>
+</div>
+</div>
+<p>It as a <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute attached to it, which tells us what the data is:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">]</span><span class="o">.</span><span class="n">name</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>'Thousands of Passengers'
+</pre></div>
+</div>
+</div>
+</div>
+<p>This is what a Pandas Series is: a NumPy array with data in, <em>and</em> an attribute <code class="docutils literal notranslate"><span class="pre">name</span></code> which tells us what the data is!</p>
+<p>As mentioned above, we can plot the data straight from the NumPy array easily using the same plotting syntax:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">plt</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">passengers_array</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/35c81f2dbb4daab6302709b2a705c32ad9cbcd30976ab187d42d7d5a52700215.png" src="_images/35c81f2dbb4daab6302709b2a705c32ad9cbcd30976ab187d42d7d5a52700215.png" />
+</div>
+</div>
+<p>For convenience, I’m going to use <code class="docutils literal notranslate"><span class="pre">np.array()</span></code> to convert more of the data from the DataFrame into NumPy arrays (BUT I will make sure the variable name clearly tell us what the data is).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Convert the `Month` data from a Pandas Series to a NumPy array.</span>
+<span class="n">months</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">])</span>
+
+<span class="n">months</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array(['1949-01', '1949-02', '1949-03', '1949-04', '1949-05', '1949-06',
+       '1949-07', '1949-08', '1949-09', '1949-10', '1949-11', '1949-12',
+       '1950-01', '1950-02', '1950-03', '1950-04', '1950-05', '1950-06',
+       '1950-07', '1950-08', '1950-09', '1950-10', '1950-11', '1950-12',
+       '1951-01', '1951-02', '1951-03', '1951-04', '1951-05', '1951-06',
+       '1951-07', '1951-08', '1951-09', '1951-10', '1951-11', '1951-12',
+       '1952-01', '1952-02', '1952-03', '1952-04', '1952-05', '1952-06',
+       '1952-07', '1952-08', '1952-09', '1952-10', '1952-11', '1952-12',
+       '1953-01', '1953-02', '1953-03', '1953-04', '1953-05', '1953-06',
+       '1953-07', '1953-08', '1953-09', '1953-10', '1953-11', '1953-12',
+       '1954-01', '1954-02', '1954-03', '1954-04', '1954-05', '1954-06',
+       '1954-07', '1954-08', '1954-09', '1954-10', '1954-11', '1954-12',
+       '1955-01', '1955-02', '1955-03', '1955-04', '1955-05', '1955-06',
+       '1955-07', '1955-08', '1955-09', '1955-10', '1955-11', '1955-12',
+       '1956-01', '1956-02', '1956-03', '1956-04', '1956-05', '1956-06',
+       '1956-07', '1956-08', '1956-09', '1956-10', '1956-11', '1956-12',
+       '1957-01', '1957-02', '1957-03', '1957-04', '1957-05', '1957-06',
+       '1957-07', '1957-08', '1957-09', '1957-10', '1957-11', '1957-12',
+       '1958-01', '1958-02', '1958-03', '1958-04', '1958-05', '1958-06',
+       '1958-07', '1958-08', '1958-09', '1958-10', '1958-11', '1958-12',
+       '1959-01', '1959-02', '1959-03', '1959-04', '1959-05', '1959-06',
+       '1959-07', '1959-08', '1959-09', '1959-10', '1959-11', '1959-12',
+       '1960-01', '1960-02', '1960-03', '1960-04', '1960-05', '1960-06',
+       '1960-07', '1960-08', '1960-09', '1960-10', '1960-11', '1960-12'],
+      dtype=object)
+</pre></div>
+</div>
+</div>
+</div>
 </section>
 <section id="object-oriented-plotting-with-matplotlib">
 <h2>Object Oriented Plotting with <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code><a class="headerlink" href="#object-oriented-plotting-with-matplotlib" title="Link to this heading">#</a></h2>
@@ -944,7 +1080,7 @@ Name: Month, Length: 144, dtype: str
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
 <span class="c1"># Plot the histogram (notice that now we are using *methods* of the axes objects, instead of functions).</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">hist</span><span class="p">(</span><span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels (notice that now we are using *methods* of the axes objects, instead of functions).</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Thousands of Passengers'</span><span class="p">)</span>
@@ -978,8 +1114,8 @@ Name: Month, Length: 144, dtype: str
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make the scatterplot.</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">],</span>
-            <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">months</span><span class="p">,</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels.</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Month'</span><span class="p">)</span>
@@ -1020,8 +1156,8 @@ Name: Month, dtype: str
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make the scatterplot.</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">],</span>
-            <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">months</span><span class="p">,</span>
+            <span class="n">y</span> <span class="o">=</span> <span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels.</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Month'</span><span class="p">)</span>
@@ -1047,8 +1183,8 @@ Name: Month, dtype: str
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Make the line plot.</span>
-<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">],</span>
-         <span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span>
+         <span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels.</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Month'</span><span class="p">)</span>
@@ -1077,8 +1213,8 @@ Name: Month, dtype: str
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
 <span class="c1"># Make the scatterplot.</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">],</span>
-           <span class="n">y</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">x</span> <span class="o">=</span> <span class="n">months</span><span class="p">,</span>
+           <span class="n">y</span> <span class="o">=</span> <span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels.</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Month'</span><span class="p">)</span>
@@ -1102,8 +1238,8 @@ Name: Month, dtype: str
 <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
 
 <span class="c1"># Make the line plot.</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s1">'Month'</span><span class="p">],</span>
-        <span class="n">df</span><span class="p">[</span><span class="s1">'Thousands of Passengers'</span><span class="p">])</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">months</span><span class="p">,</span>
+        <span class="n">passengers_array</span><span class="p">)</span>
 
 <span class="c1"># Add axis labels.</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'Month'</span><span class="p">)</span>
@@ -1384,6 +1520,24 @@ Name: Month, dtype: str
                 <footer class="prev-next-footer d-print-none">
                   
 <div class="prev-next-area">
+    <a class="left-prev"
+       href="1_11_03_Pandas_Data_Science.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Pandas for Data Science</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="1_12_01_Data_Analysis_with_Pandas.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Data Analysis (Permutation Testing) - Mixed martial arts and head trauma</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
 </div>
                 </footer>
               
