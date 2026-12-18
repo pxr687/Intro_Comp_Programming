@@ -622,8 +622,8 @@ jury, and count the number of Black people in the simulated jury.</p>
 </div>
 <div class="cell_output docutils container">
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Here is the jury we just simulatied
- ['NOT_BLACK' 'BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK'
- 'BLACK' 'NOT_BLACK' 'BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK'].
+ ['BLACK' 'BLACK' 'BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK'
+ 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK' 'NOT_BLACK'].
 </pre></div>
 </div>
 <div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(3)
@@ -661,7 +661,7 @@ of times, to make sure we’ve got an idea of the variation.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([4., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([5., 0., 0., 0., 0., 0., 0., 0., 0., 0.])
 </pre></div>
 </div>
 </div>
@@ -686,7 +686,7 @@ of times, to make sure we’ve got an idea of the variation.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([3., 3., 1., 1., 5., 3., 5., 6., 2., 4.])
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([2., 3., 4., 3., 7., 2., 1., 0., 4., 3.])
 </pre></div>
 </div>
 </div>
@@ -714,7 +714,7 @@ therefore, 10000 estimates.</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([1., 1., 4., ..., 3., 2., 0.], shape=(10000,))
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>array([4., 2., 3., ..., 3., 5., 3.], shape=(10000,))
 </pre></div>
 </div>
 </div>
@@ -757,7 +757,7 @@ a histogram.  Here is how to do that, in Python.  Don’t worry about the detail
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/fba327638aabe2f7b69788a08d710f2eb69a7bbf20d297e80dc8a43328004474.png" src="_images/fba327638aabe2f7b69788a08d710f2eb69a7bbf20d297e80dc8a43328004474.png" />
+<img alt="_images/b5e65124368d26aef89fd0fe2691c42ba56e198219e5b824ec93ef8e35d11113.png" src="_images/b5e65124368d26aef89fd0fe2691c42ba56e198219e5b824ec93ef8e35d11113.png" />
 </div>
 </div>
 <p>The histogram above is called the <em>sampling distribution</em>.  The sampling distribution is the distribution of thing we are interested in (the number of Black jurors) given the ideal model, of completely random selection of jurors from a 26% Black population.</p>
@@ -774,7 +774,7 @@ times did we get a value of 0, in all our 10000 estimates?</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<img alt="_images/db22d3c9b3243e6c71f616c721e2c81f7dbebc4aad32009abcc8e810495d6a53.png" src="_images/db22d3c9b3243e6c71f616c721e2c81f7dbebc4aad32009abcc8e810495d6a53.png" />
+<img alt="_images/4acfa4fad27a88988b1338825c93807d6fe1417365564cce79f31319681a894d.png" src="_images/4acfa4fad27a88988b1338825c93807d6fe1417365564cce79f31319681a894d.png" />
 </div>
 </div>
 <p>It looks like <em>most</em> of the simulated trials had more than 0 black jurors…</p>
@@ -788,7 +788,7 @@ times did we get a value of 0, in all our 10000 estimates?</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(280)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.int64(290)
 </pre></div>
 </div>
 </div>
@@ -803,7 +803,7 @@ number of times we see 0 by the number trials we made:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.028)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.029)
 </pre></div>
 </div>
 </div>
@@ -818,7 +818,7 @@ that the proportion of times we see that result is:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.028)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.029)
 </pre></div>
 </div>
 </div>
@@ -832,7 +832,7 @@ in a jury of 12, is</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.028)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(0.029)
 </pre></div>
 </div>
 </div>
@@ -845,7 +845,7 @@ in a jury of 12, is</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(2.8000000000000003)
+<div class="output text_plain highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>np.float64(2.9000000000000004)
 </pre></div>
 </div>
 </div>

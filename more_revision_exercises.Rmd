@@ -17,3 +17,5 @@ jupyter:
 These are some extra questions and exercises to help you revise.
 
 Click [here 🚀](https://mybinder.org/v2/gh/pxr687/Intro_Comp_Programming/main?urlpath=tree/exercise_6d_revision.ipynb) to launch the exercise.
+
+You can also use this link (you will need to run `%pip install jupyprint` in a new cell if you use this link): https://pxr687.github.io/scratchpad/ 
